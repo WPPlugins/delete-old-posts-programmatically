@@ -11,7 +11,6 @@ class Enqueue_Assets {
 	 * Constructor.
 	 */
 	public function __construct() {
-
 		/**
 		 * Actions.
 		 */
@@ -36,9 +35,10 @@ class Enqueue_Assets {
 		 * load assets only if is page of the plugin
 		 */
 		if( stristr( $current_url, 'page=delete-old-posts' ) !== false ) {
-			wp_enqueue_style	( 'tailwind', plugin_dir_url( __FILE__ ) . '../assets/css/tailwind.css', false,'1.2','all');
-			wp_enqueue_script	( 'alpine', plugin_dir_url( __FILE__ ) . '../assets/js/alpine.min.js', [], '1.1', true);
-			wp_enqueue_script	( 'script', plugin_dir_url( __FILE__ ) . '../assets/js/deloldp_script.js', [], '1.1', true);
+			$vers = $this->delop_get_plugin_version();
+			wp_enqueue_style	( 'tailwind', plugin_dir_url( __FILE__ ) . '../assets/css/tailwind.css', false, $vers, 'all');
+			wp_enqueue_script	( 'alpine', plugin_dir_url( __FILE__ ) . '../assets/js/alpine.min.js', [], $vers, true);
+			wp_enqueue_script	( 'script', plugin_dir_url( __FILE__ ) . '../assets/js/deloldp_script.js', [], $vers, true);
 		}
 	}
 
@@ -51,6 +51,18 @@ class Enqueue_Assets {
 		 */
 		if(stristr($src,'alpinejs')) $src = remove_query_arg( 'ver', $src );
 		return $src;
+	}
+
+	function delop_get_plugin_version(){
+		if ( is_admin() ) {
+			if( ! function_exists('get_plugin_data') ){
+				require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+			}
+			$plugin_data = get_plugin_data( dirname(__DIR__, 1) . '/' . basename(dirname(__DIR__, 1)) . '.php' );
+		
+			if( isset($plugin_data['Version']) ) return $plugin_data['Version'];
+			else return '';
+		}
 	}
 }
 

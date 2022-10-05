@@ -11,8 +11,14 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 The auto delete old posts WordPress plugin will keep your website clean by programmatically deleting old posts.
 
 == Description ==
-You don't have to manually delete multiple old posts.
-With the Delete Old Posts Plugin, you can make this task automatically. Just set the post older days and the Plugin will do this automatically for you.
+Deleting the old posts in WordPress is a time-consuming task.
+With the Delete Old Posts Automatically plugin, you can make this task automatically.
+
+Just set the value for the number of days in the past, and the plugin will automatically delete any post that was published before that.
+Any blog accumulates, over time, a considerable number of blog posts. If your old blog posts are out-of-date, irrelevant, of poor quality, not useful, don’t get much traffic, and don’t support your blog’s overall goals, you should consider removing them. If your website has hundreds of old posts, deleting them is a time-consuming task.
+If any of these blog posts still have organic traffic, it will be automatically redirected, with a 301 code, to the best matching related post.
+
+With the help of this plugin, you will be able to delete the old posts automatically and thus save a lot of time. You can decide to permanently delete them or put them in the trash.
 
 == Installation ==
 To install a plugin you just need to put the plugin files into the wp-content/plugins directory. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your WP administration. In WordPress 2.7 and above you can install plugins directly from the admin area.
@@ -36,6 +42,9 @@ If any of these blog posts still have organic traffic, it will be automatically 
 With the help of this plugin, you will be able to delete the old posts automatically and thus save a lot of time. You can decide to permanently delete them or put them in the trash.
 
 == Changelog ==
+Version:  3.1.0
+This version introduces the option to delete the post attachments when the post is deleted.
+
 Version:  3.0.0
 This is a major release of the plugin. It is recommended to make a complete backup of your website before updating.
 This version introduces new features like picking a date for the posts, filters, and the capability to manage the deleted posts redirections.

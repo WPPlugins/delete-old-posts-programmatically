@@ -1002,6 +1002,9 @@ class Delete_Old_Posts {
         
         if( isset($altPostsArray) && is_array($altPostsArray) ) {
             $i=0; $deletedPostsArray = array();
+            // get saved attached_img option
+            $delop_filters = get_option('delop_filters');
+            $attached_img_opt = ( is_array($delop_filters) && isset($delop_filters['attached_img']) ) ? $delop_filters[ 'attached_img' ] : ''; 
             foreach( $altPostsArray as $altPostDataObj ){
                 if( is_object($altPostDataObj) ){
                     $altPostTimestamp = strtotime( $altPostDataObj->post_date );
@@ -1032,7 +1035,12 @@ class Delete_Old_Posts {
                             if( $action ){
                                 if( $deletePostSkipTrash ) $deletePostResult = wp_delete_post( (int) $altPostDataObj->ID, $deletePostSkipTrash );
                                 else $deletePostResult = wp_trash_post( (int) $altPostDataObj->ID ); //cpt are not trashed with wp_delete_post
-                                error_log(print_r($deletePostResult->ID, true));
+                                /**
+                                 * delete all attached media
+                                 */
+                                if ( $dop_fs->can_use_premium_code() ) {
+                                    if( isset($attached_img_opt) && $attached_img_opt == 1 ) $this->delopt_delete_all_attached_media( $altPostDataObj->ID );
+                                }
                             } else {
                                 /**
                                  * test -> create the array of deleted posts to return without actually deleting them
@@ -1054,6 +1062,25 @@ class Delete_Old_Posts {
                 return $deletedPostsArray;
             }
         }
+    }
+
+    /**
+     * delete all attached media
+     * @param $post_id = the ID of the Post
+     * @return $attachment_ids = array with ID of the deleted attachments;
+     */
+    function delopt_delete_all_attached_media( $post_id, $delete_media = true ) {
+
+        $attachment_ids = array(); // get all deleted attachment ids
+        $attachments    = get_attached_media( '', $post_id );
+    
+        foreach ($attachments as $attachment) {
+            if( $delete_media ) wp_delete_attachment( $attachment->ID, 'true' );
+            if( isset($attachment->guid) ) $attachment_ids[] = $attachment->guid;
+        }
+
+        return $attachment_ids;
+    
     }
 
 }

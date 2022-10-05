@@ -94,6 +94,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                                 $this->delop_get_form_input( 'users' );
                             $this->delop_get_form_input( 'postids' );
                             $this->delop_get_form_input( 'search_keywords' );
+                            $this->delop_get_form_input( 'attached_img' );
                         } else {
                             esc_html_e("You don't have rights to delete the posts.", "delete-old-posts");
                         }
@@ -184,9 +185,13 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
      * Create form inputs
      */
     function delop_get_form_input( $inputName ){
+
+        global $dop_fs;
+
         switch( $inputName ){
             case 'cpt': ?>
                 <div class="border border-inherit p-7 relative delop-filter">
+                    <span class="dashicons dashicons-admin-post text-4xl mb-4"></span>
                     <?php 
                     $helpTxt = sprintf( esc_html__( 'You can choose to delete only the posts from a specific custom post type, or all posts types. If not otherwise specified, only the posts from the %s will be deleted.', 'delete-old-posts'), '<strong>'.esc_html__("default post type", "delete-old-posts").'</strong>' );
                     $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
@@ -283,6 +288,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                         $borderColorIndex = ( $category != 'category' ) ? $getCPTKeyInAllCPTArray + 1 : 0;
                         ?>
                         <div class="border p-7 relative max-w-xs <?php echo (isset($this->bcolors[$borderColorIndex])) ? $this->bcolors[$borderColorIndex] : ''; ?>  delop-filter">
+                            <span class="dashicons dashicons-category text-4xl mb-4"></span>
                             <?php 
                             $titleText  = 'Choose taxonomies to filter the deleted %s.';
                             $helpText   = 'You can choose to delete only the custom posts with specific taxonomies. If no taxonomy is selected, the custom posts with %s will be deleted.';
@@ -339,6 +345,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                 // list users
                 ?>
                 <div class='border border-inherit p-7 relative max-w-xs delop-filter'>
+                    <span class="dashicons dashicons-admin-users text-4xl mb-4"></span>
                     <?php
                     $helpTxt = sprintf( esc_html__( 'You can choose to delete only the posts from specific users. By default (no user selected), posts from %s will be deleted.', 'delete-old-posts' ), '<strong>'.esc_html__("any user", "delete-old-posts").'</strong>' );
                     $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
@@ -361,6 +368,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                 if( empty($relationFilter) ) $relationFilter = 'AND';
                 ?>
                 <div class='border border-inherit p-7 relative max-w-xs delop-filter'>
+                    <span class="dashicons dashicons-forms text-4xl mb-4"></span>
                     <?php
                     $helpTxt = sprintf( esc_html__( 'Choose the relation applied to terms. By default (no relation selected), %s will be used. "All selected terms" mean that the deleted post will need to have relation with all selected terms. "Any selected terms" mean that if the post has relationship with only one of the selected terms, then the post will be deleted.', 'delete-old-posts' ), '<strong>'.esc_html__("all selected terms", "delete-old-posts").'</strong>' );
                     $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
@@ -377,6 +385,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                 break;
             case 'postids': ?>
                 <div class="border border-inherit p-7 relative max-w-xs delop-filter">
+                    <span class="dashicons dashicons-portfolio text-4xl mb-4"></span>
                     <?php
                     // get saved post ids if form was submited
                     $postids = $this->getFiltersOpt( 'postids' );
@@ -397,6 +406,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                 break;
             case 'search_keywords': ?>
                 <div class="border border-inherit p-7 relative max-w-xs delop-filter">
+                    <span class="dashicons dashicons-search text-4xl mb-4"></span>
                     <?php
                     // get saved post ids if form was submited
                     $search_keyword         = $this->getFiltersOpt( 'search_keyword' );
@@ -420,6 +430,41 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                 </div>
                 <?php
                 break;
+            case 'attached_img': ?>
+                <div class="border border-inherit p-7 relative max-w-xs delop-filter">
+                    <span class="dashicons dashicons-images-alt2 text-4xl mb-4"></span>
+                    <?php
+                    // get saved attached_img option if form was submited
+                    $attached_img = $this->getFiltersOpt( 'attached_img' );
+                    $helpTxt = sprintf( esc_html__( 'If you also want to delete the %s attached to the post, select this option. When the post is deleted, the post thumbnail and all files attached to it will be deleted as well. Use this option carefully because there is no guarantee that the attachment isn\'t still being used by some other post.', 'delete-old-posts' ), '<strong>'.esc_html__("featured image and all files", "delete-old-posts").'</strong>' );
+                    $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
+                    ?>
+                    <div class="m-2">
+                        <?php
+                        echo "<div class='text-base'>"; esc_html_e( 'Do you want to delete the images attached to the post (featured image and all files attached to it) when the post is deleted?', 'delete-old-posts' ); echo "</div>";
+                        ?>
+                        <label class="block my-2">
+                            <span class="font-bold">
+                                <?php esc_html_e("Delete all files attached to post:", "delete-old-posts" )?>
+                            </span>
+                            <input class="w-full" type="checkbox" name="attached_img" value="1" <?php if ( ! $dop_fs->can_use_premium_code() ) echo "disabled"; ?> <?php if( $attached_img == 1 ) echo "checked"; ?> />
+                        </label>
+                        <?php
+                        if ( ! $dop_fs->can_use_premium_code() ) {
+                            echo '
+                            <section class="text-red-600">' . esc_html__('This option is available in the Professional version.', 'delete-old-posts');
+                                echo '
+                                <a href="' . $dop_fs->get_upgrade_url() . '">' .  
+                                    '<u>' .esc_html__('Upgrade and activate it.', 'delete-old-posts') . '</u>' .
+                                '</a>';
+                                echo '
+                            </section>';
+                        }
+                        ?>
+                    </div>
+                </div>
+                <?php
+                break;
         }
     }
 
@@ -427,6 +472,9 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
      * try the filter and see the results
      */
     function tryFilter(){
+
+        global $dop_fs;
+
         // get the posts to delete
         $nrOfPostsToGet = $this->getNumberOfPosts();
         $altPostsArray = $this->getAltestPostsObj($nrOfPostsToGet);
@@ -435,7 +483,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
             <div class="text-base mb-2">
                 <?php
                 ( ! empty($altPostsArray) ) ? esc_html_e('The following ', 'delete-old-posts') : esc_html_e('No ', 'delete-old-posts');
-                esc_html_e(" posts will be automatically deleted when the next schedule cron job runs.", "delete-old-posts");
+                esc_html_e("posts will be automatically deleted when the next scheduled cron job runs.", "delete-old-posts");
                 // check if strat deleteing the post option is on off, then show a message to set it on on
                 $toggledelete = false;
                 $getOptionObject = get_option('deloldp-post-days-option'); // get user saved options
@@ -444,13 +492,30 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                         if ( $getOptionObject->params->toggledelete == 1 ) $toggledelete = true;
                     }
                 }
-                if( ! $toggledelete ) esc_html_e(" Don't forget to set the \"Start deleting posts\" option ON, to start deleting the post automatically in background.", "delete-old-posts"); 
+                if( ! $toggledelete ) esc_html_e(" Don't forget to set the \"Start deleting posts\" option ON, to start deleting the post automatically in the background.", "delete-old-posts"); 
                 ?>
             </div>
             <?php
+            // get saved attached_img option
+            $attached_img_opt = $this->getFiltersOpt( 'attached_img' );
             foreach( $altPostsArray as $altPostDataObj ){
                 if( is_object($altPostDataObj) ) {
                     echo 'Post ' . 'ID <a href="'. get_permalink($altPostDataObj->ID) . '" target="_blank">' . $altPostDataObj->ID .'</a> - '. $altPostDataObj->post_title . ' (published: ' . date("d M Y H:i", strtotime($altPostDataObj->post_date)) . ')<br />';
+                }
+                /**
+                 * display a list with deleted attachments
+                 */
+                if ( $dop_fs->can_use_premium_code() ) {
+                    if( $attached_img_opt == 1 ) {
+                        echo "
+                        <ul class='list-disc ml-4 mt-2'>";
+                            $get_all_deleted_attached_media = $this->delopt_delete_all_attached_media( $altPostDataObj->ID, false );
+                            if( is_array($get_all_deleted_attached_media) ) foreach( $get_all_deleted_attached_media as $deleted_attachment_guid ){
+                                echo "<li><span class='dashicons dashicons-format-image align-middle text-red-300 text-sm'></span>"; echo " <a href='".$deleted_attachment_guid."' target='_blank'>" . $deleted_attachment_guid . "</a>"; echo "</li>";
+                            }
+                            echo "
+                        </ul>";
+                    }
                 }
             }
             ?>
