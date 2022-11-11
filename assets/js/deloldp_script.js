@@ -17,7 +17,6 @@ function deloldp_Start() {
             var daysToMonth = daysInMonth * 30
             document.getElementById("daysInXMonths").innerHTML = daysToMonth
             var calcDays = document.getElementById("deloldp-post-months").value;
-            console.log(calcDays)
             if( calcDays > 0 ) document.getElementById("deloldpDays").value = calcDays * 30;
         },
         copyDays() {

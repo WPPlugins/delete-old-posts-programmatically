@@ -2,7 +2,7 @@
 Contributors: wpmagics, freemius
 Tags: delete post, delete posts, remove post, remove posts
 Requires at least: 5.7
-Tested up to: 6.0.2
+Tested up to: 6.1
 Requires PHP: 7.0
 Stable tag: 1.0.5
 License: GPL3
@@ -15,10 +15,27 @@ Deleting the old posts in WordPress is a time-consuming task.
 With the Delete Old Posts Automatically plugin, you can make this task automatically.
 
 Just set the value for the number of days in the past, and the plugin will automatically delete any post that was published before that.
+You can also filter the deleted posts if you want to skip some of them and keep some important ones.
+
 Any blog accumulates, over time, a considerable number of blog posts. If your old blog posts are out-of-date, irrelevant, of poor quality, not useful, don’t get much traffic, and don’t support your blog’s overall goals, you should consider removing them. If your website has hundreds of old posts, deleting them is a time-consuming task.
 If any of these blog posts still have organic traffic, it will be automatically redirected, with a 301 code, to the best matching related post.
 
 With the help of this plugin, you will be able to delete the old posts automatically and thus save a lot of time. You can decide to permanently delete them or put them in the trash.
+
+= Features =
+
+* Select a number of days in the past or a fixed date for the posts to be deleted.
+* Automatic deletion.
+* Exclude posts that you don't want to delete.
+* Look for posts that contain a specific phrase.
+* Delete custom post types and custom taxonomies.
+* Redirect deleted posts with a status of "301 Moved Permanently" to similar posts on your website.
+* Delete only the post from one or more categories.
+* Delete posts by the user.
+* Delete the post permanently (PRO version).
+* Delete post attachments when the post is deleted (PRO version).
+
+Read more on the [plugin page on wpmagic.cloud](https://wpmagic.cloud/product/auto-delete-old-posts-wordpress-plugin/).
 
 == Installation ==
 To install a plugin you just need to put the plugin files into the wp-content/plugins directory. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your WP administration. In WordPress 2.7 and above you can install plugins directly from the admin area.
@@ -31,63 +48,76 @@ Manual WordPress Plugin Installs are Easy!
   5.  Go back to the Plugins section, scroll down, and look for the plugin settings link under Plugin name.
 
 == Frequently Asked Questions ==
-What does this Plugin do exactly?
+= Should I take a backup before using this tool? =
+Yes! You should always take a backup before deleting posts or pages on your website.
 
-The plugin will help you delete the old posts automatically. 
+= What happens if it deletes something I do not want to delete? =
+You should restore the backup you took of your website before you ran this tool.
 
-Any blog accumulates, over time, a considerable number of blog posts. If your old blog posts are out-of-date, irrelevant, of poor quality, not useful, don't get much traffic, and don't support your blog's overall goals, you should consider removing them. If your website has hundreds of old posts, deleting them is a time-consuming task.
-
-If any of these blog posts still have organic traffic, it will be automatically redirected, with a 301 code, to the best matching related post. 
-
-With the help of this plugin, you will be able to delete the old posts automatically and thus save a lot of time. You can decide to permanently delete them or put them in the trash.
+= What does this Plugin do exactly? =
+The plugin will help you delete the posts automatically.
 
 == Changelog ==
-Version:  3.1.0
-This version introduces the option to delete the post attachments when the post is deleted.
 
-Version:  3.0.0
-This is a major release of the plugin. It is recommended to make a complete backup of your website before updating.
-This version introduces new features like picking a date for the posts, filters, and the capability to manage the deleted posts redirections.
-Now it's possible to pause and resume the deletion of posts. It's also possible to filter the deleted posts by custom post types, category, taxonomy, and author. 
-You can also specify a list of post ids to exclude, as well as filter the posts based on the search keyword(s).
+= 3.2.4 =
+* Changed: added features and FAQs to the readme file.
 
-Version:  2.1.4
-Some code improvements have been made.
+= 3.2.3 =
+* Fixed: some settings from the premium version are propagated to the free version when the license key expires.
 
-Version:  2.1.3
-WP6.0 compatibility confirmed.
-Some code optimisations.
+= 3.2.2 =
+* Fixed: some texts could not be translated.
+* Improved text descriptions about how to calculate the days in the past automatically.
 
-Version:  2.1.2
-SDK update. Security release.
+= 3.2.1 =
+* Added feature: the ability to delete posts based on a fixed date instead of a number of days in the past.
 
-Version:  2.0.2
-Description changed.
+= 3.1.1 =
+* Fixed: The deleted posts are redirected (301 Moved Permanently) even if the "Redirect the URL of the deleted post to a similar post when requested" option was not activated.
 
-Version:  2.0.1
-Description changed.
+= 3.1.0 =
+* This version introduces the option to delete the post attachments when the post is deleted.
 
-Version:  2.0.0
-Deleted post redirection was added as an option. Now it is possible to automatically redirect to a similar post when the deleted URL is called. 
-The post to redirect to will be automatically chosen by the system as the best matching variant.
+= 3.0.0 =
+* This is a major release of the plugin. It is recommended to make a complete backup of your website before updating.
+* This version introduces new features like picking a date for the posts, filters, and the capability to manage the deleted posts redirections.
+* Now it's possible to pause and resume the deletion of posts. It's also possible to filter the deleted posts by custom post types, category, taxonomy, and author. 
+* You can also specify a list of post ids to exclude, as well as filter the posts based on the search keyword(s).
 
-Version:  1.0.5
-More options added for the premium version.
+= 2.1.4 =
+* Some code improvements have been made.
 
-Version:  1.0.3
-Description changed.
+= 2.1.3 =
+* WP6.0 compatibility confirmed.
+* Code optimisations.
 
-Version:  1.0.3
-Added icons for the premium version.
+= 2.1.2 =
+* SDK update. Security release.
 
-Version:  1.0.2
-Functionality improved.
+= 2.0.2 =
+* Description changed.
 
-Version:  1.0.1
-Core functionality improved.
+= 2.0.1 =
+* Description changed.
 
-Version:  1.0.0
-The first version was released.
+= 2.0.0 =
+* Deleted post redirection was added as an option. Now it is possible to automatically redirect to a similar post when the deleted URL is called. 
+* The post to redirect to will be automatically chosen by the system as the best matching variant.
+
+= 1.0.5 =
+* More options added for the premium version.
+
+= 1.0.3 =
+* Description changed.
+
+= 1.0.2 =
+* Functionality improved.
+
+= 1.0.1 =
+* Core functionality improved.
+
+= 1.0.0 =
+* The first version was released.
 
 == Upgrade Notice ==
-You should always install the latest version of the plugin because it might contain security patches and align with the latest releases of WordPress.
+* You should always install the latest version of the plugin because it might contain security patches and align with the latest releases of WordPress.

@@ -165,6 +165,9 @@ class Delete_Old_Posts {
                         $pluginOptionArray['toggledelete'] = 1;
                     }
 
+                    // save fixed date to option
+                    if ( isset($_POST['deloldp-fix-date']) & isset($_POST['date']) )  $pluginOptionArray['deloldpFixDate'] = sanitize_text_field( $_POST['date'] );
+                    
                     // save data into plugin option
                     $this->saveOption($pluginOptionArray);
                 } else {
@@ -182,13 +185,10 @@ class Delete_Old_Posts {
         if (is_object($getOptionObject) && property_exists($getOptionObject, 'params') && property_exists($getOptionObject->params,'toggledelete')) $postToggledelete = $getOptionObject->params->toggledelete;
         $postDeleteDaysTime = $this->userDaysToTimestamp();
         
-        // check the delete post list
-        // $altPostsArray = $this->getAltestPostObj();
-
         // display info on top only when the post delete days have been set
         if( isset($postDeleteDaysTime) && $postDeleteDaysTime > 0) $displayInfoTop = true;
         
-        $infoText = "";
+        $infoText = "Hint! Test the list with deleted posts in the \"Filters\" menu. Activate the \"Start deleting the posts\" option below and click \"Save\" when you are ready to start deleting the posts. No posts will be deleted until then.";
         if( $displayInfoTop ) {
             if( $postDeleteDays > 0 & $postToggledelete == 1 ) {
                 $timezoneGmtOffset = get_option('gmt_offset');
@@ -197,25 +197,20 @@ class Delete_Old_Posts {
                 $infoText = sprintf( __("Posts published on %s %s, %s and before that will be deleted regularly in the background. Up to %d Posts/Day.", "delete-old-posts"), date("F", $postDeleteDaysTime), date("d", $postDeleteDaysTime), date("Y", $postDeleteDaysTime), $calculateMaxNumberOfDeletedPosts );
                 $infoText .= '<br />';
                 $infoText .= sprintf( __("Next cron job run scheduled on %s.", "delete-old-posts"), gmdate("l jS \of F Y h:i:s A", $timestampNextCronRun + $timezoneGmtOffset * 3600 ) );
+                // show warning if post are permanently deleted
+                if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
+                if ( $dop_fs->can_use_premium_code() ) {
+                    if ( is_object($getOptionObject->params) && (property_exists($getOptionObject->params, 'deloldpSkiptrash') & $getOptionObject->params->deloldpSkiptrash == 1) ) $infoText .= sprintf( " <span class='text-red-500'>%s.</span>", __('The posts will be permanently deleted', 'delete-old-posts') );
+                }
             }
-            // show warning if post are permanently deleted
-            if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
-            if ( $dop_fs->can_use_premium_code() ) {
-                if ( is_object($getOptionObject->params) && (property_exists($getOptionObject->params, 'deloldpSkiptrash') & $getOptionObject->params->deloldpSkiptrash == 1) ) $infoText .= sprintf( " <span class='text-red-500'>%s.</span>", __('The posts will be permanently deleted', 'delete-old-posts') );
-            }
-
-            // if no older posts are found
-            // if ( empty($altPostsArray) ) {
-            //     $infoText = sprintf( "No Posts older than %s days (%s).", $postDeleteDays, date( "d M Y", $postDeleteDaysTime ) );
-            // }
-
-            // display info
-            if( $postDeleteDays > 0 & $postToggledelete == 1 ) {
-                echo $this->deloldp_makeAlert( sprintf( __("Info: %s", "delete-old-posts"), $infoText ), "info", "is-dismissible" );
-            } else {
-                echo $this->deloldp_makeAlert( esc_html__( "Hint! Test the list with deleted posts in the \"Filters\" menu. Activate the \"Start deleting the posts\" option below and click \"Save\" when you are ready to start deleting the posts. No posts will be deleted until then.", "delete-old-posts" ), "info", "is-dismissible" );
-            }
+            // show info on top
+            echo $this->deloldp_makeAlert( sprintf( __("%s", "delete-old-posts"), $infoText ), "info", "is-dismissible" );
         }
+
+        // check if fixed date selected
+        $fixDate = false;
+        if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
+        if ( $getOptionObject->params->deloldpFixDate != '' ) $fixDate = true;
         ?>
 
         <section x-data="deloldp_Start()" x-init="onstart()">
@@ -252,38 +247,51 @@ class Delete_Old_Posts {
                         </div>
                         <div class="lg:flex">
                             <div class="lg:w-1/2 text-center py-8">
-                                <div class="border-r">
-                                    <?php esc_html_e('Delete Post older than:', 'delete-old-posts'); ?>
-                                    <input 
-                                        type="number" 
-                                        size="5" 
-                                        name="deloldp-post-days" 
-                                        id="deloldpDays" 
-                                        x-on:input.debounce.1750="checkDays($event.target.value)"
-                                        <?php 
-                                        if( is_object($getOptionObject) && property_exists($getOptionObject,'params') ) 
-                                        if ( $getOptionObject->params->deloldpDays > 0 ) echo " value='" . $getOptionObject->params->deloldpDays . "'"; 
-                                        ?>
-                                    />
-                                    <?php esc_html_e('days.', 'delete-old-posts'); ?>
-                                    <span 
-                                        class="dashicons dashicons-editor-help has-tooltip"
-                                        x-on:mouseover="tooltip = true" 
-                                        x-on:mouseleave="tooltip = false"
-                                    >
-                                        <span class='tooltip rounded shadow-lg bg-gray-100 p-3 text-sm font-sans -mt-8 text-left max-w-md'>
+                                <div class="md:border-r md:border-b md:pb-6 lg:border-b-0">
+                                    <div class="m-2 text-base">
+                                        <?php esc_html_e('Delete Post older than:', 'delete-old-posts'); ?>
+                                        <input 
+                                            type="number" 
+                                            size="5" 
+                                            name="deloldp-post-days" 
+                                            id="deloldpDays" 
+                                            x-on:input.debounce.1750="checkDays($event.target.value)" 
+                                            class="w-20"
                                             <?php 
-                                                printf( __('Your posts published before the %s, will be automatically deleted in the background any time the WP Cron runs or someone visits your website.', 'delete-old-posts'), '<strong>specified days</strong>' );
+                                            if( ! $fixDate ){
+                                                if( is_object($getOptionObject) && property_exists($getOptionObject,'params') ) 
+                                                if ( $getOptionObject->params->deloldpDays > 0 ) echo " value='" . $getOptionObject->params->deloldpDays . "'"; 
+                                            } else {
+                                                // get the number of days between two dates
+                                                $fixDateTimestamp   = strtotime( $getOptionObject->params->deloldpFixDate );
+                                                $datediff           = time() - $fixDateTimestamp;
+                                                echo " value='" . round( $datediff / (60 * 60 * 24) ) . "'";
+                                            }
                                             ?>
+                                        />
+                                        <?php 
+                                        esc_html_e('days.', 'delete-old-posts'); 
+                                        ?>
+                                        <span 
+                                            class="dashicons dashicons-editor-help has-tooltip"
+                                            x-on:mouseover="tooltip = true" 
+                                            x-on:mouseleave="tooltip = false"
+                                        >
+                                            <span class='tooltip rounded shadow-lg bg-gray-100 p-3 text-sm font-sans -mt-8 text-left max-w-md'>
+                                                <?php 
+                                                    printf( __('Your posts published before the %s, will be automatically deleted in the background any time the WP Cron runs or someone visits your website.', 'delete-old-posts'), '<strong>specified days</strong>' );
+                                                ?>
+                                            </span>
                                         </span>
-                                    </span>
-                                    <div class="m-2">
+                                    </div>
+                                    <div class="m-2 text-gray-500">
+                                        <?php esc_html_e("Choose the number of ", "delete-old-posts")?>
                                         <select
                                             id="deloldp-post-months"
                                             name="deloldp-post-months"
                                             x-on:change="calculateDaysInMonths($event.target.value)"
                                         >
-                                            <option value="" selected="selected">Select</option>
+                                            <option value="" selected="selected"><?php esc_html_e("months", "delete-old-posts")?></option>
                                             <option value="1">1</option>
                                             <option value="2">2</option>
                                             <option value="3">3</option>
@@ -296,19 +304,23 @@ class Delete_Old_Posts {
                                             <option value="10">10</option>
                                             <option value="11">11</option>
                                             <option value="12">12</option>
-                                        </select> Months = 
-                                        <span id="daysInXMonths"></span> <?php esc_html_e('Days', 'delete-old-posts'); ?>
-                                        <span class="dashicons dashicons-arrow-up-alt cursor-pointer" x-on:click="copyDays()"></span> 
-                                        <span class="text-xs cursor-pointer" x-on:click="copyDays()"><?php esc_html_e('Click to copy', 'delete-old-posts'); ?></span>
+                                        </select>
+                                        <?php esc_html_e(' to calculate the number of days automatically,', 'delete-old-posts'); ?>
+                                        <!-- <span class="dashicons dashicons-arrow-up-alt cursor-pointer" x-on:click="copyDays()"></span>  -->
+                                        <span id="daysInXMonths" class="hidden"></span> 
+                                        <?php // esc_html_e('Days', 'delete-old-posts'); ?>
+                                        <!-- <span class="text-xs cursor-pointer" x-on:click="copyDays()"><?php esc_html_e('Click to copy', 'delete-old-posts'); ?></span> -->
                                     </div>
-                                    <div class="">
+                                    <div class="m-2">
                                         <div x-data="app()" x-init="[initDate(), getNoOfDays()]" x-cloak>
-                                            <div class="container mx-auto px-4">
-                                                <div class="py-5 mx-auto w-64">
-                                                    <label for="datepicker" class="mb-1 text-gray-500 block">Or select a date:</label>
+                                            <div class="container mx-auto">
+                                                <div class="mx-auto w-64">
+                                                    <label for="datepicker" class="mb-1 text-gray-500 block">
+                                                        <?php esc_html_e( "or select a date to calculate days in the past automatically:", "delete-old-posts" ); ?>
+                                                    </label>
                                                     <div class="relative">
                                                     <input type="hidden" name="date" x-ref="date" :value="datepickerValue" />
-                                                    <input type="text" x-on:click="showDatepicker = !showDatepicker" x-model="datepickerValue" x-on:keydown.escape="showDatepicker = false" class="w-full pl-4 pr-10 py-3 !bg-white leading-none rounded-lg shadow-sm focus:outline-none text-gray-600 font-medium focus:ring focus:ring-blue-600 focus:ring-opacity-50" placeholder="Select date" readonly />
+                                                    <input type="text" x-on:click="showDatepicker = !showDatepicker" x-model="datepickerValue" x-on:keydown.escape="showDatepicker = false" class="w-full pl-4 pr-10 py-3 !bg-white leading-none rounded-lg shadow-sm focus:outline-none text-gray-600 font-medium focus:ring focus:ring-blue-600 focus:ring-opacity-50" placeholder="<?php esc_html__("Select date", "delete-old-posts"); ?>" readonly />
 
                                                     <div class="absolute top-0 right-0 px-3 py-1">
                                                         <svg class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -376,9 +388,34 @@ class Delete_Old_Posts {
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="mt-8">
+                                        <input 
+                                            type="checkbox"
+                                            value="<?php if( $fixDate ) echo $getOptionObject->params->deloldpFixDate; ?>"
+                                            name="deloldp-fix-date"
+                                            id="fixdate"
+                                            <?php 
+                                            if ( $fixDate ) echo ' checked';
+                                            ?>
+                                        />
+                                        <label for="fixdate">
+                                            <?php esc_html_e("Use a fixed date instead of a number of days in the past.", 'delete-old-posts'); ?> 
+                                            <span 
+                                                class="dashicons dashicons-editor-help has-tooltip"
+                                                x-on:mouseover="tooltip = true" 
+                                                x-on:mouseleave="tooltip = false"
+                                            >
+                                                <span class='tooltip rounded shadow-lg bg-gray-100 p-3 text-sm font-sans -mt-8 text-left max-w-md'>
+                                                    <?php 
+                                                        esc_html_e('Select this option if you want to use a fixed date instead of a number of days in the past. If you select this option, only the posts older than the selected date will be deleted. If this option is not selected, the post older than the number of days in the past will be deleted, which will always be relative to today.', 'delete-old-posts');
+                                                    ?>
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="lg:w-1/2 text-center py-3   ">
+                            <div class="lg:w-1/2 text-center py-8">
                                 <div class="m-2">
                                     <input 
                                         type="checkbox"
@@ -428,8 +465,10 @@ class Delete_Old_Posts {
                                         <?php 
                                         printf( __('Number of post to delete when the %s runs.', 'delete-old-posts'), '<a href="https://developer.wordpress.org/plugins/cron/" target="_blank">WP-Cron</a>' ); 
                                         $numberOfPostsToDelete = 1;
-                                        if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
-                                        if ( property_exists($getOptionObject->params, 'deloldpPostsNr') ) $numberOfPostsToDelete = $getOptionObject->params->deloldpPostsNr;
+                                        if ( $dop_fs->can_use_premium_code() ){
+                                            if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
+                                            if ( property_exists($getOptionObject->params, 'deloldpPostsNr') ) $numberOfPostsToDelete = $getOptionObject->params->deloldpPostsNr;
+                                        }
                                         ?>
                                         <select
                                             id="deloldp-post-number"
@@ -473,7 +512,7 @@ class Delete_Old_Posts {
                                     }
                                     ?>
 
-                                    <section class="mx-6 mt-5 text-slate-500">
+                                    <section class="mx-8 mt-8 text-slate-500">
                                         <?php esc_html_e("Filter the deleted post by selecting more options in the filters menu. Available filters are custom post types, categories, taxonomies, users, favorite post, and text search (posts containing a text), so only some from the posts will be deleted even if they are older than selected date (selected days).", "delete-old-posts")?>
                                     </section>
 
@@ -491,7 +530,7 @@ class Delete_Old_Posts {
                                     if( ! $toggledelete ) esc_html_e("Start", "delete-old-posts");
                                     else esc_html_e("Stop", "delete-old-posts");
                                     echo "&nbsp;";
-                                    esc_html_e("deleting the posts ->", "delete-old-posts");
+                                    esc_html_e("deleting the posts:", "delete-old-posts");
                                     ?>
                                     <label class="switch ml-2">
                                         <input
@@ -617,7 +656,7 @@ class Delete_Old_Posts {
         // get the posts to delete
         if( $startDeletingPosts ){
             $nrOfPostsToGet = $this->getNumberOfPosts();
-            $altPostsArray = $this->getAltestPostsObj($nrOfPostsToGet);
+            $altPostsArray  = $this->getAltestPostsObj($nrOfPostsToGet);
         }
         
         /**
@@ -730,9 +769,27 @@ class Delete_Old_Posts {
      */
     function userDaysToTimestamp() {
         $getOptionObject = get_option('deloldp-post-days-option');
-        if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') ) 
-        if ( property_exists($getOptionObject->params, 'deloldpDays') ) {
-            $deleteSavedDays = (int) $getOptionObject->params->deloldpDays + 1;
+        // check if fixed date selected
+        $fixDate = false;
+        if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
+        if ( $getOptionObject->params->deloldpFixDate != '' ) $fixDate = true;
+
+        switch( $fixDate ){
+            case true:
+                // get the number of days between two dates
+                $fixDateTimestamp   = strtotime( $getOptionObject->params->deloldpFixDate );
+                $datediff           = time() - $fixDateTimestamp;
+                $deleteSavedDays    = absint( round( $datediff / (60 * 60 * 24) ) + 1 );
+                break;
+            case false:
+                if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') ) 
+                if ( property_exists($getOptionObject->params, 'deloldpDays') ) {
+                    $deleteSavedDays = absint( $getOptionObject->params->deloldpDays + 1 );
+                }
+                break;
+        }
+        
+        if( isset($deleteSavedDays) && is_int($deleteSavedDays) ){ 
             $post2DelTimestamp = strtotime("-" . $deleteSavedDays . ' days');
             /** 
              * get the timestamp of the date at 23:59:59
@@ -795,14 +852,21 @@ class Delete_Old_Posts {
      * @param $deletedPostData (array)
      */
     function saveToRedirectOpt( $deletedPostData ){
-        if( is_object($deletedPostData) ){
-            // update deletedpostredirectsopt
-            $deletedpostredirectsopt = get_option('deletedpostredirectsopt');
-            if( ! is_array($deletedpostredirectsopt) ) $deletedpostredirectsopt = array();
-            $deletedpostredirectsopt[] = (isset($deletedPostData->post_name)) ? $deletedPostData->post_name : '';
-            // update the option
-            array_unique( $deletedpostredirectsopt );
-            update_option('deletedpostredirectsopt', $deletedpostredirectsopt);
+        // check if option to redirect the deleted posts is checked
+        $deloldpRedirect_opt = get_option('deloldp-post-days-option');
+        if( is_object($deloldpRedirect_opt) && property_exists($deloldpRedirect_opt->params, 'deloldpRedirect' ) ){ 
+            if ( $deloldpRedirect_opt->params->deloldpRedirect == 1 ) {
+                // option checked - save the redirect
+                if( is_object($deletedPostData) ){
+                    // update deletedpostredirectsopt
+                    $deletedpostredirectsopt = get_option('deletedpostredirectsopt');
+                    if( ! is_array($deletedpostredirectsopt) ) $deletedpostredirectsopt = array();
+                    $deletedpostredirectsopt[] = (isset($deletedPostData->post_name)) ? $deletedPostData->post_name : '';
+                    // update the option
+                    array_unique( $deletedpostredirectsopt );
+                    update_option('deletedpostredirectsopt', $deletedpostredirectsopt);
+                }
+            }
         }
     }
 
@@ -949,9 +1013,9 @@ class Delete_Old_Posts {
         }
 
         // get user saved options
-        $getOptionObject = get_option('deloldp-post-days-option');
+        $getOptionObject    = get_option('deloldp-post-days-option');
         // get the list of deleted posts without deleting them
-        $postsDeleted = $this->deletePosts( $altPostsFinalArray, $getOptionObject, false );
+        $postsDeleted       = $this->deletePosts( $altPostsFinalArray, $getOptionObject, false );
         if( ! is_array($postsDeleted) ) $postsDeleted = array(); // if NULL returned
         
         return $postsDeleted;
@@ -961,10 +1025,15 @@ class Delete_Old_Posts {
      * retrieve the number of post to delete
      */
     function getNumberOfPosts(){
+
+        global $dop_fs;
+        
         $nrOfPostsToGet = 1;
-        $getOptionObject = get_option('deloldp-post-days-option');
-        if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
-        if ( property_exists($getOptionObject->params, 'deloldpPostsNr') ) $nrOfPostsToGet = $getOptionObject->params->deloldpPostsNr;
+        if ( $dop_fs->can_use_premium_code() ){
+            $getOptionObject = get_option('deloldp-post-days-option');
+            if ( is_object($getOptionObject) && property_exists($getOptionObject, 'params') )
+            if ( property_exists($getOptionObject->params, 'deloldpPostsNr') ) $nrOfPostsToGet = $getOptionObject->params->deloldpPostsNr;
+        }
         
         return $nrOfPostsToGet;
     }

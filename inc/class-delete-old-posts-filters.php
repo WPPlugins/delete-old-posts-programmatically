@@ -79,7 +79,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                         <?php 
                         if( current_user_can( 'delete_posts' ) & current_user_can( 'delete_others_posts' ) ) {
                             esc_html_e("
-                                After you decide a date for the posts to be automatically deleted, you can choose here more options for the deleted posts. 
+                                After you decide the number of days in the past for the posts to be automatically deleted, you can choose more options for the deleted posts here. 
                                 If you are looking to delete only one type of post, or only the posts in some categories, or having one or more taxonomies (for custom post types), 
                                 then select in the options below what would you like to apply. 
                                 Then, when deleting the posts published before the selected date, all selected options below will also have to apply for the post. 
