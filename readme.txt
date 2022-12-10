@@ -1,6 +1,6 @@
 === Delete old Posts automatically ===
 Contributors: wpmagics, freemius
-Tags: delete post, delete posts, remove post, remove posts
+Tags: automatically delete posts, delete multiple posts programmatically, delete posts older than, delete posts, remove posts
 Requires at least: 5.7
 Tested up to: 6.1
 Requires PHP: 7.0
@@ -20,7 +20,8 @@ You can also filter the deleted posts if you want to skip some of them and keep 
 Any blog accumulates, over time, a considerable number of blog posts. If your old blog posts are out-of-date, irrelevant, of poor quality, not useful, don’t get much traffic, and don’t support your blog’s overall goals, you should consider removing them. If your website has hundreds of old posts, deleting them is a time-consuming task.
 If any of these blog posts still have organic traffic, it will be automatically redirected, with a 301 code, to the best matching related post.
 
-With the help of this plugin, you will be able to delete the old posts automatically and thus save a lot of time. You can decide to permanently delete them or put them in the trash.
+With the help of this plugin, you will be able to **delete the old posts automatically** and thus save a lot of time. You can decide to permanently delete them or put them in the trash.
+
 
 = Features =
 
@@ -28,7 +29,8 @@ With the help of this plugin, you will be able to delete the old posts automatic
 * Automatic deletion.
 * Exclude posts that you don't want to delete.
 * Look for posts that contain a specific phrase.
-* Delete custom post types and custom taxonomies.
+* Delete custom post types.
+* Filter deleted custom posts by taxonomy.
 * Redirect deleted posts with a status of "301 Moved Permanently" to similar posts on your website.
 * Delete only the post from one or more categories.
 * Delete posts by the user.
@@ -40,12 +42,12 @@ Read more on the [plugin page on wpmagic.cloud](https://wpmagic.cloud/product/au
 == Installation ==
 To install a plugin you just need to put the plugin files into the wp-content/plugins directory. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your WP administration. In WordPress 2.7 and above you can install plugins directly from the admin area.
 
-Manual WordPress Plugin Installs are Easy!
+Manual WordPress plugin installs are easy!
   1.  Go to the plugin page and download the plugin.
   2.  Log into your WordPress admin site and go to the Plugins section.
   3.  Click on Upload and select the zip file.
   4.  Activate the plugin.
-  5.  Go back to the Plugins section, scroll down, and look for the plugin settings link under Plugin name.
+  5.  Go back to the Plugins section, scroll down, and look for the plugin settings link under plugin name.
 
 == Frequently Asked Questions ==
 = Should I take a backup before using this tool? =
@@ -54,10 +56,16 @@ Yes! You should always take a backup before deleting posts or pages on your webs
 = What happens if it deletes something I do not want to delete? =
 You should restore the backup you took of your website before you ran this tool.
 
-= What does this Plugin do exactly? =
+= What does this plugin do exactly? =
 The plugin will help you delete the posts automatically.
 
+= Can I test the plugin? =
+Yes. Try it out on a free dummy site: [https://tastewp.com/plugins/delete-old-posts-programmatically](https://tastewp.com/plugins/delete-old-posts-programmatically)
+
 == Changelog ==
+
+= 3.2.5 =
+* The SDK was updated to version 2.5.2.
 
 = 3.2.4 =
 * Changed: added features and FAQs to the readme file.
