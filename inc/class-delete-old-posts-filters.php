@@ -436,7 +436,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                     <?php
                     // get saved attached_img option if form was submited
                     $attached_img = $this->getFiltersOpt( 'attached_img' );
-                    $helpTxt = sprintf( esc_html__( 'If you also want to delete the %s attached to the post, select this option. When the post is deleted, the post thumbnail and all files attached to it will be deleted as well. Use this option carefully because there is no guarantee that the attachment isn\'t still being used by some other post.', 'delete-old-posts' ), '<strong>'.esc_html__("featured image and all files", "delete-old-posts").'</strong>' );
+                    $helpTxt = sprintf( esc_html__( 'If you also want to delete the %s attached to the post, select this option. When the post is deleted, the post thumbnail and all files attached to it will be deleted as well. Use this option carefully because there is no guarantee that the attachment isn\'t still published in some other post (ex. picture galleries).', 'delete-old-posts' ), '<strong>'.esc_html__("featured image and all files", "delete-old-posts").'</strong>' );
                     $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
                     ?>
                     <div class="m-2">

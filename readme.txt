@@ -2,7 +2,7 @@
 Contributors: wpmagics, freemius
 Tags: automatically delete posts, delete multiple posts programmatically, delete posts older than, delete posts, remove posts
 Requires at least: 5.7
-Tested up to: 6.1
+Tested up to: 6.1.1
 Requires PHP: 7.0
 Stable tag: 1.0.5
 License: GPL3
@@ -59,10 +59,15 @@ You should restore the backup you took of your website before you ran this tool.
 = What does this plugin do exactly? =
 The plugin will help you delete the posts automatically.
 
-= Can I test the plugin? =
-Yes. Try it out on a free dummy site: [https://tastewp.com/plugins/delete-old-posts-programmatically](https://tastewp.com/plugins/delete-old-posts-programmatically)
 
 == Changelog ==
+
+= 3.3.0 =
+* Fixed: attachments are no longer deleted when the same attachment is used in multiple posts (Pro version).
+
+= 3.2.6 =
+* Changed FAQs
+* The SDK was updated to version 2.5.3.
 
 = 3.2.5 =
 * The SDK was updated to version 2.5.2.

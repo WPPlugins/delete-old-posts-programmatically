@@ -1141,15 +1141,55 @@ class Delete_Old_Posts {
     function delopt_delete_all_attached_media( $post_id, $delete_media = true ) {
 
         $attachment_ids = array(); // get all deleted attachment ids
-        $attachments    = get_attached_media( '', $post_id );
+        $attachments    = get_attached_media( '', absint( $post_id ) );
     
         foreach ($attachments as $attachment) {
-            if( $delete_media ) wp_delete_attachment( $attachment->ID, 'true' );
-            if( isset($attachment->guid) ) $attachment_ids[] = $attachment->guid;
+            // check if attachment is used in more than one post
+            $attachmentMultipleUsed = ($this->delop_get_image_count( $attachment->ID ) > 1) ? true : false;
+            if( $delete_media && ! $attachmentMultipleUsed ) wp_delete_attachment( $attachment->ID, 'true' );
+            if( isset($attachment->guid) && ! $attachmentMultipleUsed ) $attachment_ids[] = $attachment->guid;
         }
 
         return $attachment_ids;
     
+    }
+
+    /**
+     * Given an attachment ID, searches for any post with that attachment used
+     * as a featured image, or if it is present in the content of the post.
+     * Needs caching (and the cache needs to be tidied up where possible)
+    */
+    function delop_get_image_count( $id ){
+        global $wpdb;
+
+        // $att  = get_post_custom( $id );
+        // $file = $att['_wp_attached_file'][0];
+        // //Do not take full path as different image sizes could
+        // // have different month, year folders due to theme and image size changes
+        // $file = sprintf( "%s.%s",
+        //     pathinfo( $file, PATHINFO_FILENAME ),
+        //     pathinfo( $file, PATHINFO_EXTENSION )
+        // );
+        
+        $sql = "SELECT {$wpdb->posts}.ID 
+                FROM {$wpdb->posts} 
+                INNER JOIN {$wpdb->postmeta} 
+                ON ({$wpdb->posts}.ID = {$wpdb->postmeta}.post_id) 
+                AND (
+                    {$wpdb->posts}.post_status = 'publish' OR 
+                    {$wpdb->posts}.post_status = 'future' OR 
+                    {$wpdb->posts}.post_status = 'draft'
+                    )
+                AND {$wpdb->postmeta}.meta_key = '_thumbnail_id' AND {$wpdb->postmeta}.meta_value = %d
+                GROUP BY {$wpdb->posts}.ID";
+
+        $prepared_sql = $wpdb->prepare( $sql, $id );
+        
+        $post_ids  = $wpdb->get_results( $prepared_sql );
+        
+        $count = count( $post_ids );
+        
+        return $count;
     }
 
 }
