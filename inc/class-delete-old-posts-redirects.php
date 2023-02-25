@@ -27,9 +27,9 @@ class Delete_Old_Posts_Redirects extends Delete_Old_Posts {
         $deloldp_redirects_submenu = add_submenu_page(
             'delete-old-posts',
             'Redirects - Delete old posts automatically',
-            'Redirects',
+            esc_html__('Redirects', 'delete-old-posts'),
             'manage_options',
-            esc_attr__('delete-old-posts-redirects', 'delete-old-posts'),
+            'delete-old-posts-redirects',
             [$this, 'deloldpRedirects']
         );
 

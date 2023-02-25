@@ -32,7 +32,7 @@ class Delete_Old_Posts {
 
         $deloldp_menu = add_menu_page( 
             __( 'Delete old posts', 'delete-old-posts' ),
-            'Delete old posts', 
+            esc_html__('Delete old posts', 'delete-old-posts' ), 
             'manage_options', 
             'delete-old-posts', 
             array( $this, 'deloldp_PluginPage'), 
@@ -188,7 +188,7 @@ class Delete_Old_Posts {
         // display info on top only when the post delete days have been set
         if( isset($postDeleteDaysTime) && $postDeleteDaysTime > 0) $displayInfoTop = true;
         
-        $infoText = "Hint! Test the list with deleted posts in the \"Filters\" menu. Activate the \"Start deleting the posts\" option below and click \"Save\" when you are ready to start deleting the posts. No posts will be deleted until then.";
+        $infoText = __("Hint! Test the list with deleted posts in the \"Filters\" menu. Activate the \"Start deleting the posts\" option below and click \"Save\" when you are ready to start deleting the posts. No posts will be deleted until then.", "delete-old-posts");
         if( $displayInfoTop ) {
             if( $postDeleteDays > 0 & $postToggledelete == 1 ) {
                 $timezoneGmtOffset = get_option('gmt_offset');
@@ -204,7 +204,7 @@ class Delete_Old_Posts {
                 }
             }
             // show info on top
-            echo $this->deloldp_makeAlert( sprintf( __("%s", "delete-old-posts"), $infoText ), "info", "is-dismissible" );
+            echo $this->deloldp_makeAlert( $infoText, "info", "is-dismissible" );
         }
 
         // check if fixed date selected

@@ -7,7 +7,7 @@
  * Author URI:  https://wpmagic.cloud
  * License:     GPL3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
- * Version:     3.3.0
+ * Version:     3.3.8
  * Text Domain: delete-old-posts
  *
  * @package headless-cms
@@ -83,6 +83,15 @@ if ( function_exists( 'dop_fs' ) ) {
         new Cls\Delete_Old_Posts();
         new Cls\Delete_Old_Posts_Filters();
         new Cls\Delete_Old_Posts_Redirects();
+    }
+    
+    /**
+     * add plugin translations
+     */
+    add_action( 'init', 'delop_load_textdomain' );
+    function delop_load_textdomain()
+    {
+        load_plugin_textdomain( 'delete-old-posts', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 
 }

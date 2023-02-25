@@ -1,10 +1,10 @@
 === Delete old Posts automatically ===
 Contributors: wpmagics, freemius
-Tags: automatically delete posts, delete multiple posts programmatically, delete posts older than, delete posts, remove posts
+Tags: delete, bulk, clean, delete posts, bulk delete posts, delete all, mass delete, delete posts by users, delete media, delete post by taxonomy, wp clean, bulk posts delete, delete all posts, trash, delete with condition, delete with filter, remove
 Requires at least: 5.7
 Tested up to: 6.1.1
 Requires PHP: 7.0
-Stable tag: 1.0.5
+Stable tag: 3.3.8
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -39,6 +39,20 @@ With the help of this plugin, you will be able to **delete the old posts automat
 
 Read more on the [plugin page on wpmagic.cloud](https://wpmagic.cloud/product/auto-delete-old-posts-wordpress-plugin/).
 
+= Supported languages: =
+
+* English
+* Deutsch
+* Nederlands
+* Français
+* Italiana
+* Norwegian
+* Hindi
+* Bengali
+
+If you want, you can help [translate](https://translate.wordpress.org/projects/wp-plugins/delete-old-posts-programmatically/) the "Delete old posts automatically" plugin into another language. Many thanks!
+Please note that there are no guarantees that translations from the original English are accurate.
+
 == Installation ==
 To install a plugin you just need to put the plugin files into the wp-content/plugins directory. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your WP administration. In WordPress 2.7 and above you can install plugins directly from the admin area.
 
@@ -61,6 +75,31 @@ The plugin will help you delete the posts automatically.
 
 
 == Changelog ==
+
+= 3.3.8 =
+* Fixed: Categories were not available in the filter before saving the filter form.
+
+= 3.3.7 =
+* Added: translation for italian.
+
+= 3.3.6 =
+* Fixed: Some WordPress installations display "Warning: [function.file-get-contents]: failed to open stream: No such file or directory" in the PRO version.
+
+= 3.3.5 =
+* Added: translation for Norwegian.
+
+= 3.3.4 =
+* Added: translation for Hindi and Bengali.
+
+= 3.3.3 =
+* Fixed: When the website's language was changed, the translation did not load.
+* Some translation was edited, and some new texts have been translated.
+
+= 3.3.2 =
+* Added: translation files for Deutsch, Dutch, and French.
+
+= 3.3.1 =
+* Fixed: when no post types are selected, there is no indication that at least one post type has to be selected when filters are saved. Now the default post type is automatically selected.
 
 = 3.3.0 =
 * Fixed: attachments are no longer deleted when the same attachment is used in multiple posts (Pro version).

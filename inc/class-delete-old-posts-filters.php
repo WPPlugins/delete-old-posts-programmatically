@@ -48,10 +48,10 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
         // Add submenu page with same slug as parent to ensure no duplicates
         $deloldp_filters_submenu = add_submenu_page(
             'delete-old-posts',
-            'Filters - Delete old posts automatically',
-            'Filters',
+            esc_html__('Filters - Delete old posts automatically'),
+            esc_html__('Filters', 'delete-old-posts'),
             'manage_options',
-            esc_attr__('delete-old-posts-filters', 'delete-old-posts'),
+            'delete-old-posts-filters',
             [$this, 'deloldpFilters']
         );
     }
@@ -132,6 +132,13 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
             $filtersOptions = ( isset( $_POST ) ) ? (array) $_POST : array();
             $filtersOptions = filter_var_array( $filtersOptions );
             
+            // check if any post type selected (at least the default post type have to be selected)
+            if( ! isset($filtersOptions['cpt']) || ( isset($filtersOptions['cpt']) && empty($filtersOptions['cpt']) ) ) {
+                // set the default post
+                $filtersOptions['cpt'] = array('post');
+                echo $this->deloldp_makeAlert( esc_html__("At least one post type has to be selected. The default post type have been automatically selected.", "delete-old-posts"), "warning", "is-dismissible" );
+            }
+            
             // save Filters option into an Option
             update_option('delop_filters', $filtersOptions);
 
@@ -153,6 +160,9 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
             if( isset($delop_filters[ trim($whatToReturn) ]) & $nestedarray == '' ) return $delop_filters[ trim($whatToReturn) ];
             if( isset($delop_filters[ trim($whatToReturn) ][ trim($nestedarray) ]) & $nestedarray != '' ) return $delop_filters[ trim($whatToReturn) ][ trim($nestedarray) ];
             
+            // if the options are empty return the default post type
+            if( empty($delop_filters) && $whatToReturn == 'cpt' ) return array('post');
+
             // no data saved for the request
             return false;
         }
@@ -259,6 +269,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                  */
                 // get the list with checked post types
                 $getCustomPostTypes = $this->getFiltersOpt( 'cpt' );
+                
                 // get taxonomies for every checked post type
                 if( is_array($getCustomPostTypes) ) foreach( $getCustomPostTypes as $key => $cpt ){
                     $cptTaxonomies[$key] = get_object_taxonomies( (string) $cpt );
@@ -290,15 +301,15 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                         <div class="border p-7 relative max-w-xs <?php echo (isset($this->bcolors[$borderColorIndex])) ? $this->bcolors[$borderColorIndex] : ''; ?>  delop-filter">
                             <span class="dashicons dashicons-category text-4xl mb-4"></span>
                             <?php 
-                            $titleText  = 'Choose taxonomies to filter the deleted %s.';
-                            $helpText   = 'You can choose to delete only the custom posts with specific taxonomies. If no taxonomy is selected, the custom posts with %s will be deleted.';
+                            $titleText  = esc_html__('Choose taxonomies to filter the deleted %s.', 'delete-old-posts');
+                            $helpText   = esc_html__( 'You can choose to delete only the custom posts with specific taxonomies. If no taxonomy is selected, the custom posts with %s will be deleted.', 'delete-old-posts');
                             $strongText = "any taxonomy";
                             if( $category == 'category' ) {
-                                $titleText  = 'Choose categories to filter the deleted posts.';
-                                $helpText   = 'You can choose to delete only the posts from specific categories. If selected, only post from the selected category (categories) will be deleted. If no category is selected, the posts from %s will be deleted.';
+                                $titleText  = esc_html__('Choose categories to filter the deleted posts.', 'delete-old-posts');
+                                $helpText   = esc_html__('You can choose to delete only the posts from specific categories. If selected, only post from the selected category (categories) will be deleted. If no category is selected, the posts from %s will be deleted.', 'delete-old-posts');
                                 $strongText = "any category";
                             }
-                            $helpTxt = sprintf( esc_html__( $helpText, 'delete-old-posts'), '<strong>'.esc_html__($strongText, "delete-old-posts").'</strong>' );
+                            $helpTxt = sprintf( $helpText, '<strong>'.esc_html__($strongText, "delete-old-posts").'</strong>' );
                             $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
                             ?>
                             <div class="mb-2 text-base">
