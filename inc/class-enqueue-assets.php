@@ -34,7 +34,7 @@ class Enqueue_Assets {
 		/**
 		 * load assets only if is page of the plugin
 		 */
-		if( stristr( $current_url, 'page=delete-old-posts' ) !== false ) {
+		if( stristr( $current_url, 'page=delete-old-posts' ) !== false || stristr( $current_url, 'page=delete-old-posts-filters' ) !== false ) {
 			$vers = $this->delop_get_plugin_version();
 			wp_enqueue_style	( 'tailwind', plugin_dir_url( __FILE__ ) . '../assets/css/tailwind.css', false, $vers, 'all');
 			wp_enqueue_script	( 'alpine', plugin_dir_url( __FILE__ ) . '../assets/js/alpine.min.js', [], $vers, true);

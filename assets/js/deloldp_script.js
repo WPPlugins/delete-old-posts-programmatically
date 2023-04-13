@@ -9,8 +9,14 @@ function deloldp_Start() {
         },
         confirmSkipTrash() {
             if(document.getElementById("skiptrash").checked) {
-                var answer = confirm("Are you sure you want to permanently delete the Posts? This will result in the complete deletion of the Posts without the possibility to recover them.")
+                var answer = confirm("Are you sure you want to permanently delete the posts? This will result in the complete deletion of the posts without the possibility to recover them.")
                 if ( !answer ) document.getElementById("skiptrash").checked = false
+            }
+        },
+        confirmForceDelete() {
+            if(document.getElementById("forcedeleteattachedimg").checked) {
+                var answer = confirm("Are you sure you want to force-delete the media attached to posts? This will result in the deletion of the media attached to posts, even if it is used by another post.")
+                if ( !answer ) document.getElementById("forcedeleteattachedimg").checked = false
             }
         },
         calculateDaysInMonths(daysInMonth){ 

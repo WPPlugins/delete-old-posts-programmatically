@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Delete old posts automatically\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-01-28 15:04+0000\n"
+"POT-Creation-Date: 2023-02-25 11:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -19,23 +19,18 @@ msgstr ""
 #: inc/class-delete-old-posts-filters.php:81
 msgid ""
 "\n"
-"                                After you decide the number of days in the "
-"past for the posts to be automatically deleted, you can choose more options "
-"for the deleted posts here. \n"
-"                                If you are looking to delete only one type "
-"of post, or only the posts in some categories, or having one or more "
-"taxonomies (for custom post types), \n"
-"                                then select in the options below what would "
-"you like to apply. \n"
-"                                Then, when deleting the posts published "
-"before the selected date, all selected options below will also have to apply "
-"for the post. \n"
-"                                This way, you can filter the deleted posts "
-"and delete only the posts for which the selected options apply.\n"
-"                            "
+"                                Once you've decided on the number of days in "
+"the past that posts should automatically be deleted, you can refine the "
+"criteria for deletion even further. If you want to delete posts of only one "
+"type, posts in specific categories, or posts with one or more taxonomies "
+"(for custom post types), simply select the appropriate options below. Any "
+"posts published before the date you have chosen will then be filtered to "
+"make sure only those meeting your additional criteria are deleted. This way, "
+"you can be sure that only the posts you want removed are removed.\n"
+"                                "
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:502
+#: inc/class-delete-old-posts-filters.php:503
 msgid ""
 " Don't forget to set the \"Start deleting posts\" option ON, to start "
 "deleting the post automatically in the background."
@@ -49,23 +44,23 @@ msgstr ""
 msgid "\" have been deleted."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:386
+#: inc/class-delete-old-posts-filters.php:387
 msgid "All selected terms"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:380
+#: inc/class-delete-old-posts-filters.php:381
 msgid "all selected terms"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:387
+#: inc/class-delete-old-posts-filters.php:388
 msgid "Any selected terms"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:357
+#: inc/class-delete-old-posts-filters.php:358
 msgid "any user"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:139
+#: inc/class-delete-old-posts-filters.php:136
 msgid ""
 "At least one post type has to be selected. The default post type have been "
 "automatically selected."
@@ -82,19 +77,15 @@ msgstr ""
 
 #: inc/class-delete-old-posts.php:221
 msgid ""
-"Choose a date or specify the number of days for the posts to be deleted."
+"Choose a date or specify the number of days to have your posts automatically "
+"deleted."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:304
+#: inc/class-delete-old-posts-filters.php:305
 msgid "Choose categories to filter the deleted posts."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:73
-msgid ""
-"Choose in the options below what filters to apply when deleting the posts."
-msgstr ""
-
-#: inc/class-delete-old-posts-filters.php:300
+#: inc/class-delete-old-posts-filters.php:301
 #, php-format
 msgid "Choose taxonomies to filter the deleted %s."
 msgstr ""
@@ -116,11 +107,11 @@ msgstr ""
 msgid "Choose the post type:"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:385
+#: inc/class-delete-old-posts-filters.php:386
 msgid "Choose the relation applied to taxonomies terms:"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:380
+#: inc/class-delete-old-posts-filters.php:381
 #, php-format
 msgid ""
 "Choose the relation applied to terms. By default (no relation selected), %s "
@@ -147,7 +138,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:455
+#: inc/class-delete-old-posts-filters.php:456
 msgid "Delete all files attached to post:"
 msgstr ""
 
@@ -155,24 +146,21 @@ msgstr ""
 msgid "Delete old posts"
 msgstr ""
 
-#: inc/class-delete-old-posts.php:238
-msgid "Delete Old Posts automatically"
-msgstr ""
-
 #. Name of the plugin
+#: inc/class-delete-old-posts.php:238
 msgid "Delete old posts automatically"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:426
+#: inc/class-delete-old-posts-filters.php:427
 msgid "Delete only posts that contain the keyword(s):"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:362
+#: inc/class-delete-old-posts-filters.php:363
 msgid "Delete only the posts from specific users:"
 msgstr ""
 
 #: inc/class-delete-old-posts.php:252
-msgid "Delete Post older than:"
+msgid "Delete posts older than:"
 msgstr ""
 
 #: inc/class-delete-old-posts.php:461
@@ -199,13 +187,13 @@ msgstr ""
 msgid "Dismiss this notice."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:451
+#: inc/class-delete-old-posts-filters.php:452
 msgid ""
 "Do you want to delete the images attached to the post (featured image and "
 "all files attached to it) when the post is deleted?"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:399
+#: inc/class-delete-old-posts-filters.php:400
 msgid "don't want to be deleted"
 msgstr ""
 
@@ -223,11 +211,11 @@ msgid ""
 "used for the redirect."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:433
+#: inc/class-delete-old-posts-filters.php:434
 msgid "Exclude from search results any posts that contain the keyword(s):"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:446
+#: inc/class-delete-old-posts-filters.php:447
 msgid "featured image and all files"
 msgstr ""
 
@@ -244,15 +232,16 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:404
+#: inc/class-delete-old-posts-filters.php:405
 msgid "Have some important posts? Enter the post IDs that you want to keep:"
 msgstr ""
 
 #: inc/class-delete-old-posts.php:191
 msgid ""
-"Hint! Test the list with deleted posts in the \"Filters\" menu. Activate the "
-"\"Start deleting the posts\" option below and click \"Save\" when you are "
-"ready to start deleting the posts. No posts will be deleted until then."
+"Hint! Test out the list of deleted posts in the \"Filters\" menu, and when "
+"you're ready to begin deleting posts, activate the \"Start deleting posts\" "
+"option and click \"Save\". Note that no posts will be deleted until you take "
+"this action."
 msgstr ""
 
 #. Author URI of the plugin
@@ -267,7 +256,7 @@ msgstr ""
 msgid "Id:"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:446
+#: inc/class-delete-old-posts-filters.php:447
 #, php-format
 msgid ""
 "If you also want to delete the %s attached to the post, select this option. "
@@ -277,7 +266,7 @@ msgid ""
 "picture galleries)."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:399
+#: inc/class-delete-old-posts-filters.php:400
 #, php-format
 msgid ""
 "If you have some posts that you %s, write the posts Ids in the text box "
@@ -285,7 +274,7 @@ msgid ""
 "browser location when you edit the post (ex. ?post=2033)."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:421
+#: inc/class-delete-old-posts-filters.php:422
 #, php-format
 msgid ""
 "If you want delete only some posts containing some %s, write the keywords to "
@@ -306,15 +295,15 @@ msgid ""
 "the deleted posts to similar ones."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:421
+#: inc/class-delete-old-posts-filters.php:422
 msgid "keywords"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:316
+#: inc/class-delete-old-posts-filters.php:317
 msgid "list:"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:429
+#: inc/class-delete-old-posts-filters.php:430
 msgid "Look for posts that include the keyword(s):"
 msgstr ""
 
@@ -331,7 +320,7 @@ msgstr ""
 msgid "Next cron job run scheduled on %s."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:492
+#: inc/class-delete-old-posts-filters.php:493
 msgid "No "
 msgstr ""
 
@@ -344,7 +333,7 @@ msgstr ""
 msgid "or select a date to calculate days in the past automatically:"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:407
+#: inc/class-delete-old-posts-filters.php:408
 msgid "Post IDs to exclude:"
 msgstr ""
 
@@ -359,7 +348,7 @@ msgid ""
 "the background. Up to %d Posts/Day."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:493
+#: inc/class-delete-old-posts-filters.php:494
 msgid ""
 "posts will be automatically deleted when the next scheduled cron job runs."
 msgstr ""
@@ -384,7 +373,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:108
+#: inc/class-delete-old-posts-filters.php:105
 msgid "Save and test the deleted posts."
 msgstr ""
 
@@ -403,6 +392,12 @@ msgid ""
 "selected date will be deleted. If this option is not selected, the post "
 "older than the number of days in the past will be deleted, which will always "
 "be relative to today."
+msgstr ""
+
+#: inc/class-delete-old-posts-filters.php:73
+msgid ""
+"Select which filters you would like to apply when deleting your posts from "
+"the options below."
 msgstr ""
 
 #: inc/class-delete-old-posts-redirects.php:398
@@ -435,7 +430,7 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:492
+#: inc/class-delete-old-posts-filters.php:493
 msgid "The following "
 msgstr ""
 
@@ -459,11 +454,11 @@ msgstr ""
 msgid "These options are available in the Professional version."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:462
+#: inc/class-delete-old-posts-filters.php:463
 msgid "This option is available in the Professional version."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:465
+#: inc/class-delete-old-posts-filters.php:466
 msgid "Upgrade and activate it."
 msgstr ""
 
@@ -475,11 +470,18 @@ msgstr ""
 msgid "Use a fixed date instead of a number of days in the past."
 msgstr ""
 
+#: inc/class-delete-old-posts.php:223
+msgid ""
+"With the available filters, you have complete control to determine which "
+"posts are deleted. Posts are automatically deleted when the WordPress Cron "
+"runs or whenever someone visits your website."
+msgstr ""
+
 #. Author of the plugin
 msgid "WPMagic"
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:301
+#: inc/class-delete-old-posts-filters.php:302
 #, php-format
 msgid ""
 "You can choose to delete only the custom posts with specific taxonomies. If "
@@ -494,7 +496,7 @@ msgid ""
 "be deleted."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:305
+#: inc/class-delete-old-posts-filters.php:306
 #, php-format
 msgid ""
 "You can choose to delete only the posts from specific categories. If "
@@ -502,21 +504,15 @@ msgid ""
 "If no category is selected, the posts from %s will be deleted."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:357
+#: inc/class-delete-old-posts-filters.php:358
 #, php-format
 msgid ""
 "You can choose to delete only the posts from specific users. By default (no "
 "user selected), posts from %s will be deleted."
 msgstr ""
 
-#: inc/class-delete-old-posts-filters.php:99 inc/class-delete-old-posts.php:111
+#: inc/class-delete-old-posts-filters.php:96 inc/class-delete-old-posts.php:111
 msgid "You don't have rights to delete the posts."
-msgstr ""
-
-#: inc/class-delete-old-posts.php:223
-msgid ""
-"Your posts older than the specified days will be automatically deleted in "
-"the background any time the WP Cron runs or someone visits your website."
 msgstr ""
 
 #: inc/class-delete-old-posts.php:282
