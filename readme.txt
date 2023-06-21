@@ -2,13 +2,13 @@
 Contributors: wpmagics, freemius
 Tags: delete, bulk, clean, delete posts, bulk delete posts, delete all, mass delete, delete posts by users, delete media, delete post by taxonomy, wp clean, bulk posts delete, delete all posts, trash, delete with condition, delete with filter, remove
 Requires at least: 5.7
-Tested up to: 6.1.1
+Tested up to: 6.2
 Requires PHP: 7.0
 Stable tag: 3.3.9
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-The auto delete old posts WordPress plugin will keep your website clean by programmatically deleting old posts.
+The auto delete old posts WordPress plugin will keep your website clean by programmatically deleting old posts with a wide range of powerful filters and conditions.
 
 == Description ==
 Deleting the old posts in WordPress is a time-consuming task.
@@ -95,6 +95,11 @@ The plugin will help you delete the posts automatically.
 
 
 == Changelog ==
+
+= 3.3.11 =
+* Description changed.
+* Tested with version 6.2.
+* SDK updated to version 2.5.6.
 
 = 3.3.10 =
 * The SDK was updated to version 2.5.5.
