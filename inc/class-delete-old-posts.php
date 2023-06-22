@@ -836,21 +836,22 @@ class Delete_Old_Posts
             }
         }
         // get the altest post
+        $posts_arg = array(
+            'post_type'      => $postTypes,
+            'post_status'    => 'publish',
+            'orderby'        => 'date',
+            'order'          => 'ASC',
+            'posts_per_page' => $nrOfPostsToGet,
+            'include'        => array(),
+            'exclude'        => $postids,
+            'author'         => $postAuthor,
+            'meta_key'       => '',
+            'meta_value'     => '',
+            's'              => $skeywords,
+            'tax_query'      => $tax_query,
+        );
         if ( is_array( $postTypes ) ) {
-            $post_list = get_posts( array(
-                'post_type'      => $postTypes,
-                'post_status'    => 'publish',
-                'orderby'        => 'date',
-                'order'          => 'ASC',
-                'posts_per_page' => $nrOfPostsToGet,
-                'include'        => array(),
-                'exclude'        => $postids,
-                'author'         => $postAuthor,
-                'meta_key'       => '',
-                'meta_value'     => '',
-                's'              => $skeywords,
-                'tax_query'      => $tax_query,
-            ) );
+            $post_list = get_posts( $posts_arg );
         }
         return $post_list;
     }
@@ -917,12 +918,12 @@ class Delete_Old_Posts
                 // get the number of days between two dates
                 $fixDateTimestamp = strtotime( $getOptionObject->params->deloldpFixDate );
                 $datediff = time() - $fixDateTimestamp;
-                $deleteSavedDays = absint( round( $datediff / (60 * 60 * 24) ) + 1 );
+                $deleteSavedDays = absint( round( $datediff / (60 * 60 * 24) ) );
                 break;
             case false:
                 if ( is_object( $getOptionObject ) && property_exists( $getOptionObject, 'params' ) ) {
                     if ( property_exists( $getOptionObject->params, 'deloldpDays' ) ) {
-                        $deleteSavedDays = absint( $getOptionObject->params->deloldpDays + 1 );
+                        $deleteSavedDays = absint( $getOptionObject->params->deloldpDays );
                     }
                 }
                 break;

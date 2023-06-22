@@ -96,6 +96,14 @@ The plugin will help you delete the posts automatically.
 
 == Changelog ==
 
+= 3.4.2 =
+* Fixed: Filters layout. When multiple users registered, the page expanded.
+
+= 3.4.1 =
+* Fixed: It was not possible to delete posts older than a day.
+* Improved: Better description of relationships applied to selected categories or taxonomy terms
+* SDK updated to version 2.5.9.
+
 = 3.3.11 =
 * Description changed.
 * Tested with version 6.2.

@@ -353,6 +353,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 echo  "<div class='text-base'>" ;
                 esc_html_e( 'Delete only the posts from specific users:', 'delete-old-posts' );
                 echo  "</div>" ;
+                echo  "\n                        <div class='max-h-56 overflow-auto'>" ;
                 foreach ( $users as $user ) {
                     $userObj = get_user_by( 'ID', $user->ID );
                     echo  "<label class='block my-2'><input type='checkbox' name='userid[]' value='" . $user->ID . "'" ;
@@ -361,6 +362,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                     }
                     echo  "/> " . $userObj->display_name . "</label>" ;
                 }
+                echo  "\n                        </div>" ;
                 ?>
                     </div>
                 </div>
@@ -376,24 +378,24 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 <div class='border border-inherit p-7 relative max-w-xs delop-filter'>
                     <span class="dashicons dashicons-forms text-4xl mb-4"></span>
                     <?php 
-                $helpTxt = sprintf( esc_html__( 'Choose the relation applied to terms. By default (no relation selected), %s will be used. "All selected terms" mean that the deleted post will need to have relation with all selected terms. "Any selected terms" mean that if the post has relationship with only one of the selected terms, then the post will be deleted.', 'delete-old-posts' ), '<strong>' . esc_html__( "all selected terms", "delete-old-posts" ) . '</strong>' );
+                $helpTxt = sprintf( esc_html__( 'Choose the relation applied to selected categories or terms. By default (no relation selected), %s will be used. "All selected categories or terms" mean that the deleted post will need to have relation with all selected categories or terms. "Any selected categories or terms" mean that if the post has relationship with only one of the selected terms, then the post will be deleted.', 'delete-old-posts' ), '<strong>' . esc_html__( "all selected terms", "delete-old-posts" ) . '</strong>' );
                 $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
                 ?>
                     <div class='m-2'>
                         <?php 
                 echo  "<div class='text-base'>" ;
-                esc_html_e( 'Choose the relation applied to taxonomies terms:', 'delete-old-posts' );
+                esc_html_e( 'Choose the relation applied to selected categories or taxonomies terms:', 'delete-old-posts' );
                 echo  "</div>" ;
                 echo  "<label class='block my-2'><input type='radio' name='relation' value='AND'" ;
                 if ( isset( $relationFilter ) && $relationFilter == 'AND' ) {
                     echo  "checked" ;
                 }
-                echo  "/>" . esc_html__( "All selected terms", "delete-old-posts" ) . "</label>" ;
+                echo  "/>" . sprintf( esc_html__( "All selected categories or terms (post will need to be in %s selected categories or terms)", "delete-old-posts" ), '<strong>' . esc_html__( 'ALL', 'delete-old-posts' ) . '</strong>' ) . "</label>" ;
                 echo  "<label class='block my-2'><input type='radio' name='relation' value='OR'" ;
                 if ( isset( $relationFilter ) && $relationFilter == 'OR' ) {
                     echo  "checked" ;
                 }
-                echo  "/>" . esc_html__( "Any selected terms", "delete-old-posts" ) . "</label>" ;
+                echo  "/>" . sprintf( esc_html__( "Any selected categories or terms (post will need to be in %s selected categories or terms)", "delete-old-posts" ), '<strong>' . esc_html__( 'ANY', 'delete-old-posts' ) . '</strong>' ) . "</label>" ;
                 ?>
                     </div>
                 </div>
