@@ -823,6 +823,7 @@ class Delete_Old_Posts
         $relation = $this->formatSQLParam( 'relation' );
         $postids = $this->formatSQLParam( 'postids' );
         $skeywords = $this->formatSQLParam( 'search_keywords' );
+        $postStatus = $this->formatSQLParam( 'post_status' );
         // create tax_query array
         $tax_query = array();
         $tax_query['relation'] = $relation;
@@ -838,7 +839,7 @@ class Delete_Old_Posts
         // get the altest post
         $posts_arg = array(
             'post_type'      => $postTypes,
-            'post_status'    => 'publish',
+            'post_status'    => $postStatus,
             'orderby'        => 'date',
             'order'          => 'ASC',
             'posts_per_page' => $nrOfPostsToGet,
@@ -875,10 +876,11 @@ class Delete_Old_Posts
                 $postAuthor = $this->formatSQLParam( 'postAuthor' );
                 $postids = $this->formatSQLParam( 'postids' );
                 $skeywords = $this->formatSQLParam( 'search_keywords' );
+                $postStatus = $this->formatSQLParam( 'post_status' );
                 // get the altest post
                 $custom_post_arr = get_posts( array(
                     'post_type'      => $cpt,
-                    'post_status'    => 'publish',
+                    'post_status'    => $postStatus,
                     'orderby'        => 'date',
                     'order'          => 'ASC',
                     'posts_per_page' => $nrOfPostsToGet,
@@ -1086,6 +1088,12 @@ class Delete_Old_Posts
                     return $customPostTypes;
                 }
             
+            case 'post_status':
+                $post_status = array();
+                if ( is_array( $delop_filters ) && isset( $delop_filters['cpt_type'] ) && is_array( $delop_filters['cpt_type'] ) ) {
+                    $post_status = $delop_filters['cpt_type'];
+                }
+                return $post_status;
             case 'postCategory':
                 // default val. for category = 0 -> no category
                 $postCat = 0;
@@ -1304,13 +1312,15 @@ class Delete_Old_Posts
                         if ( isset( $altPostDataObj->ID ) ) {
                             
                             if ( $action ) {
+                                // delete the post
                                 
                                 if ( $deletePostSkipTrash ) {
                                     $deletePostResult = wp_delete_post( (int) $altPostDataObj->ID, $deletePostSkipTrash );
                                 } else {
                                     $deletePostResult = wp_trash_post( (int) $altPostDataObj->ID );
                                 }
-                            
+                                
+                                //cpt are not trashed with wp_delete_post
                             } else {
                                 /**
                                  * test -> create the array of deleted posts to return without actually deleting them

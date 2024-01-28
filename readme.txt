@@ -2,9 +2,9 @@
 Contributors: wpmagics, freemius
 Tags: delete, bulk, clean, delete posts, bulk delete posts, delete all, mass delete, delete posts by users, delete media, delete post by taxonomy, wp clean, bulk posts delete, delete all posts, trash, delete with condition, delete with filter, remove
 Requires at least: 5.7
-Tested up to: 6.2
+Tested up to: 6.4
 Requires PHP: 7.0
-Stable tag: 3.3.9
+Stable tag: 3.5.1
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -95,6 +95,27 @@ The plugin will help you delete the posts automatically.
 
 
 == Changelog ==
+
+= 3.5.3 =
+* Updated Freemius SDK to the latest version.
+* Tested with version 6.4.2
+
+= 3.5.2 =
+* Updated Freemius SDK to the latest version.
+* Tested with version 6.4.1
+
+= 3.5.1 =
+* Updated Freemius SDK to the latest version.
+* Tested with version 6.3.2
+
+= 3.5.0 =
+* A new feature was added: it is now possible to delete posts with a specific post status (published, draft, etc.).
+
+= 3.4.4 =
+* Fixed: Attachments were not deleted when the "Delete the Posts Permanently" option was selected (Premium version). Thanks Rafael for signalling the problem!
+
+= 3.4.3 =
+* Updated Freemius SDK to the latest version.
 
 = 3.4.2 =
 * Fixed: Filters layout. When multiple users registered, the page expanded.

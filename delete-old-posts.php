@@ -7,7 +7,7 @@
  * Author URI:  https://wpmagic.cloud
  * License:     GPL3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
- * Version:     3.4.2
+ * Version:     3.5.3
  * Text Domain: delete-old-posts
  *
  * @package headless-cms

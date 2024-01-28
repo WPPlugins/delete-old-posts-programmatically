@@ -85,6 +85,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         if ( current_user_can( 'delete_posts' ) & current_user_can( 'delete_others_posts' ) ) {
             esc_html_e( "\n                                Once you've decided on the number of days in the past that posts should automatically be deleted, you can refine the criteria for deletion even further. If you want to delete posts of only one type, posts in specific categories, or posts with one or more taxonomies (for custom post types), simply select the appropriate options below. Any posts published before the date you have chosen will then be filtered to make sure only those meeting your additional criteria are deleted. This way, you can be sure that only the posts you want removed are removed.\n                                ", "delete-old-posts" );
             $this->delop_get_form_input( 'cpt' );
+            $this->delop_get_form_input( 'cpt_type' );
             
             if ( current_user_can( 'manage_categories' ) ) {
                 $this->delop_get_form_input( 'categories' );
@@ -207,6 +208,26 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                     }
                 }
                 echo  "\n                    </div>" ;
+                ?>
+                </div>
+                <?php 
+                break;
+            case 'cpt_type':
+                ?>
+                <div class="border border-inherit p-7 relative delop-filter">
+                    <span class="dashicons dashicons-post-status text-4xl mb-4"></span>
+                    <?php 
+                $helpTxt = esc_html__( 'You can choose to delete only the posts by a specific status. The default status used is "publish".', 'delete-old-posts' );
+                $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
+                // Generate the checkboxes
+                echo  "<div class='text-base'>" ;
+                esc_html_e( 'Choose the post status:', 'delete-old-posts' );
+                echo  "</div>" ;
+                $this->delopt_generate_check_box( 'publish', 'Publish' );
+                // $this->delopt_generate_check_box( 'future', 'Future' );
+                $this->delopt_generate_check_box( 'draft', 'Draft' );
+                $this->delopt_generate_check_box( 'pending', 'Pending' );
+                $this->delopt_generate_check_box( 'private', 'Private' );
                 ?>
                 </div>
                 <?php 
@@ -372,7 +393,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 // get saved relation filter if form was submited
                 $relationFilter = $this->getFiltersOpt( 'relation' );
                 if ( empty($relationFilter) ) {
-                    $relationFilter = 'AND';
+                    $relationFilter = 'OR';
                 }
                 ?>
                 <div class='border border-inherit p-7 relative max-w-xs delop-filter'>
@@ -579,7 +600,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         $attached_img_opt = $this->getFiltersOpt( 'attached_img' );
         foreach ( $altPostsArray as $altPostDataObj ) {
             if ( is_object( $altPostDataObj ) ) {
-                echo  'Post ' . 'ID <a href="' . get_permalink( $altPostDataObj->ID ) . '" target="_blank">' . $altPostDataObj->ID . '</a> - ' . $altPostDataObj->post_title . ' (published: ' . date( "d M Y H:i", strtotime( $altPostDataObj->post_date ) ) . ')<br />' ;
+                echo  'Post ' . 'ID <a href="' . get_permalink( $altPostDataObj->ID ) . '" target="_blank">' . $altPostDataObj->ID . '</a> - ' . $altPostDataObj->post_title . ' (' . $altPostDataObj->post_status . ': ' . date( "d M Y H:i", strtotime( $altPostDataObj->post_date ) ) . ')<br />' ;
             }
         }
         ?>
@@ -607,6 +628,35 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
             $total++;
         }
         return $total;
+    }
+    
+    /**
+     * Generate a checkbox in form
+     *
+     * @param [string] $value
+     * @param [string] $label
+     * @return void
+     */
+    private function delopt_generate_check_box( $value, $label )
+    {
+        $checked = '';
+        // get saved cpt if form was submited
+        $cpt_type = $this->getFiltersOpt( 'cpt_type' );
+        switch ( $value ) {
+            case 'publish':
+                if ( empty($cpt_type) || isset( $cpt_type ) && is_array( $cpt_type ) && array_search( 'publish', $cpt_type ) !== false ) {
+                    $checked = "checked";
+                }
+                break;
+            default:
+                if ( isset( $cpt_type ) && is_array( $cpt_type ) && array_search( $value, $cpt_type ) !== false ) {
+                    $checked = "checked";
+                }
+                break;
+        }
+        echo  "\n        <label class='block my-2'>\n            <input type='checkbox' name='cpt_type[]' value='" . $value . "'" ;
+        echo  $checked ;
+        echo  "/>\n            <span class='ml-1 decoration-2'>\n                " . esc_html( $label, 'delete-old-posts' ) . "\n            </span>\n        </label>" ;
     }
 
 }
