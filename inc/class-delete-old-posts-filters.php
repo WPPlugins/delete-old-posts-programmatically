@@ -173,7 +173,6 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                  * Get the list with custom post types
                  */
                 $args = array(
-                    'public'   => true,
                     '_builtin' => false,
                 );
                 $getCustomPostTypes = get_post_types( $args );
