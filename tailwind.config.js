@@ -1,9 +1,9 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
-  purge: {
-    enabled: true,
-    layers: ["components", "utilities"],
-    content: ["./inc/**/*.php"],
-  },
+  content: [
+    "./*.{html,php}",
+    './inc/**/*.{html,php}'
+  ],
   theme: {
     extend: {},
   },

@@ -4,7 +4,7 @@ Tags: delete, bulk, clean, delete posts, bulk delete posts, delete all, mass del
 Requires at least: 5.7
 Tested up to: 6.4
 Requires PHP: 7.0
-Stable tag: 3.6
+Stable tag: 3.7
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -96,8 +96,12 @@ The plugin will help you delete the posts automatically.
 
 == Changelog ==
 
+= 3.7.0 =
+* Added the "Show hidden Custom Post Types." option in "Filters."
+* Some changes to texts.
+
 = 3.6.0 =
-* Expand the "Post Type" in "Filter" to include non-public custom post types, like, for example, the Open User Map (OUM) locations. 
+* The "Post Type" section in "Filter" was extended to include non-public custom post types, like, for example, the Open User Map (OUM) locations. 
 * Now it's possible to delete even more old posts.
 
 = 3.5.3 =

@@ -83,7 +83,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                         <?php 
         
         if ( current_user_can( 'delete_posts' ) & current_user_can( 'delete_others_posts' ) ) {
-            esc_html_e( "\n                                Once you've decided on the number of days in the past that posts should automatically be deleted, you can refine the criteria for deletion even further. If you want to delete posts of only one type, posts in specific categories, or posts with one or more taxonomies (for custom post types), simply select the appropriate options below. Any posts published before the date you have chosen will then be filtered to make sure only those meeting your additional criteria are deleted. This way, you can be sure that only the posts you want removed are removed.\n                                ", "delete-old-posts" );
+            esc_html_e( "\n                                Once you've decided on the number of days in the past that posts should automatically be deleted, you can refine the criteria for deletion even further. If you want to delete posts of only one type, posts in specific categories, or posts with one or more taxonomies (for custom post types), simply select the appropriate options below. Any posts published before the date you have chosen will then be filtered to make sure only those meeting your additional criteria are deleted. This way, you can be sure that only the posts you want removed are deleted.\n                                ", "delete-old-posts" );
             $this->delop_get_form_input( 'cpt' );
             $this->delop_get_form_input( 'cpt_type' );
             
@@ -110,7 +110,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                                     class="bg-blue-500 rounded-full font-bold text-white px-4 py-3 transition duration-300 ease-in-out hover:bg-blue-600"
                                 >
                                     <?php 
-        esc_html_e( 'Save and test the deleted posts.', 'delete-old-posts' );
+        esc_html_e( 'Save and test the deleted posts', 'delete-old-posts' );
         ?>
                                     <svg xmlns="http://www.w3.org/2000/svg" class="inline ml-2 w-6 stroke-current text-white stroke-2" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                         <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -172,14 +172,19 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 /**
                  * Get the list with custom post types
                  */
+                // get saved options
+                $toggle_hidden_cpt = $this->getFiltersOpt( 'toggle_hidden_cpt' );
                 $args = array(
                     '_builtin' => false,
                 );
+                if ( !$toggle_hidden_cpt ) {
+                    $args['public'] = false;
+                }
                 $getCustomPostTypes = get_post_types( $args );
                 // get saved cpt if form was submited
                 $cpts = $this->getFiltersOpt( 'cpt' );
                 ?>
-                    <div class='m-2'>
+                    <div class='m-2 max-h-56 overflow-y-scroll'>
                         <?php 
                 echo  "<div class='text-base'>" ;
                 esc_html_e( 'Choose the post type:', 'delete-old-posts' );
@@ -208,6 +213,29 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 }
                 echo  "\n                    </div>" ;
                 ?>
+                    <!-- Rounded switch -->
+                    <?php 
+                // get saved options
+                $toggle_hidden_cpt = $this->getFiltersOpt( 'toggle_hidden_cpt' );
+                ?>
+                    <label class="relative inline-flex items-center mb-5 cursor-pointer" onClick="this.form.submit();">
+                        <input
+                            type="checkbox"
+                            id="toggle_hidden_cpt"
+                            name="toggle_hidden_cpt"
+                            value="1" 
+                            <?php 
+                if ( $toggle_hidden_cpt ) {
+                    echo  "checked" ;
+                }
+                ?> 
+                            class="sr-only peer"
+                        >
+                        <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-0 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                    </label>
+                    <span class="ms-3 text-sm text-gray-900 dark:text-gray-300 ml-2 leading-6 max-w-[150px] inline-block"><?php 
+                _e( 'Show hidden Custom Post Types.', 'delete-old-posts' );
+                ?></span>
                 </div>
                 <?php 
                 break;
