@@ -96,6 +96,9 @@ The plugin will help you delete the posts automatically.
 
 == Changelog ==
 
+= 3.7.2 =
+* Cahnged description in "Show hidden Custom Post Types." option in "Filters.".
+
 = 3.7.1 =
 * Fixed: "Show hidden Custom Post Types." option in "Filters." not saved on change.
 
