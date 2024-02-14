@@ -120,7 +120,7 @@ class Delete_Old_Posts
         /**
          * process the post data
          */
-        if ( isset( $_POST ) && !empty($_POST) ) {
+        if ( isset( $_POST['deloldp-post-days'] ) ) {
             
             if ( !isset( $_POST['secured-delete-old-posts'] ) || !wp_verify_nonce( $_POST['secured-delete-old-posts'], 'start-delete-old-posts' ) ) {
                 esc_html__( 'Sorry, the security key did not verify.', 'delete-old-posts' );
@@ -128,7 +128,7 @@ class Delete_Old_Posts
             } else {
                 // process form data
                 
-                if ( isset( $_POST['deloldp-post-days'] ) && $_POST['deloldp-post-days'] > 0 ) {
+                if ( $_POST['deloldp-post-days'] > 0 ) {
                     // save the desired post date in option
                     $pluginOptionArray['deloldpDays'] = (int) sanitize_text_field( $_POST['deloldp-post-days'] );
                     

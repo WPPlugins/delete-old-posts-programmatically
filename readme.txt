@@ -96,15 +96,19 @@ The plugin will help you delete the posts automatically.
 
 == Changelog ==
 
+= 3.7.3 =
+* Fixed: "Blank screen" on the plugin page.
+* Changed: Description in "Show hidden Custom Post Types" option in "Filters".
+
 = 3.7.2 =
-* Cahnged description in "Show hidden Custom Post Types." option in "Filters.".
+* Changed: Description in "Show hidden Custom Post Types" option in "Filters".
 
 = 3.7.1 =
 * Fixed: "Show hidden Custom Post Types." option in "Filters." not saved on change.
 
 = 3.7.0 =
-* Added the "Show hidden Custom Post Types." option in "Filters."
-* Some changes to texts.
+* Added: The "Show hidden Custom Post Types." option in "Filters."
+* Changed: Some texts.
 
 = 3.6.0 =
 * The "Post Type" section in "Filter" was extended to include non-public custom post types, like, for example, the Open User Map (OUM) locations. 
