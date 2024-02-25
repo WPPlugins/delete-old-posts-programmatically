@@ -135,4 +135,8 @@ input:checked + .slider:before {
     @apply ml-0;
 }
 
+#delete-old-posts-redirects .delete-old-posts_page_delete-old-posts-redirects {
+    position: relative;
+}
+
 @tailwind utilities;

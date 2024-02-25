@@ -1,12 +1,12 @@
 {
   "name": "delete-old-posts-plugin",
   "scripts": {
-    "build": "sudo node_modules/.bin/postcss styles.css -o ./assets/css/tailwind.css",
-    "watch": "sudo node_modules/.bin/postcss styles.css -o ./assets/css/tailwind.css --watch",
+    "build": "node_modules/.bin/postcss styles.css -o ./assets/css/tailwind.css",
+    "watch": "node_modules/.bin/postcss styles.css -o ./assets/css/tailwind.css --watch",
     "start:message": "echo 'Watching for code changes.  Start making changes!'",
     "watch:php": "onchange 'inc/*.php' -- npm run build",
     "watch:css": "onchange 'styles.css' -- npm run build",
-    "start": "npm run watch:php npm run watch:css"
+    "start": "npm run watch:php & npm run watch:css"
   },
   "dependencies": {
     "onchange": "^7.1.0",

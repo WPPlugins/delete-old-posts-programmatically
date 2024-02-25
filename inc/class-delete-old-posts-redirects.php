@@ -490,8 +490,8 @@ class Redirects_List_Table extends \WP_List_Table {
         if( !isset($_REQUEST['page']) || !isset($item['id']) || !isset($item['post_slug']) ) return false; //exit earlier
 
         $actions = array(
-                'edit'      => '<a href="' . esc_url( wp_nonce_url( admin_url('admin.php') . sprintf('?page=%s&action=%s&element=%s', $_REQUEST['page'], 'edit', $item['id']), 'edit_redirect' ) ) . '">' . __('Edit', 'delete-old-posts') . '</a>',
-                'delete'    => '<a href="' . esc_url( wp_nonce_url( admin_url('admin.php') . sprintf('?page=%s&action=%s&element=%s', $_REQUEST['page'], 'delete', $item['id']), 'delete_redirect' ) ) . '">' . __('Delete', 'delete-old-posts') . '</a>',
+                'edit'      => '<a href="' . esc_url( wp_nonce_url( admin_url('admin.php') . sprintf('?page=%s&action=%s&element=%s&paged=%s', esc_html($_REQUEST['page']), 'edit', $item['id'], esc_html($_REQUEST['paged'])), 'edit_redirect' ) ) . '">' . __('Edit', 'delete-old-posts') . '</a>',
+                'delete'    => '<a href="' . esc_url( wp_nonce_url( admin_url('admin.php') . sprintf('?page=%s&action=%s&element=%s&paged=%s', esc_html($_REQUEST['page']), 'delete', $item['id'], esc_html($_REQUEST['paged'])), 'delete_redirect' ) ) . '">' . __('Delete', 'delete-old-posts') . '</a>',
         );
 
         return sprintf('%1$s %2$s', $item['post_slug'], $this->row_actions($actions));

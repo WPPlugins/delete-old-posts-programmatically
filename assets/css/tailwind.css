@@ -633,6 +633,10 @@ input:checked + .slider:before {
     margin-left: 0px;
 }
 
+#delete-old-posts-redirects .delete-old-posts_page_delete-old-posts-redirects {
+    position: relative;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

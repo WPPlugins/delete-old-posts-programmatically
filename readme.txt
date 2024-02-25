@@ -96,6 +96,10 @@ The plugin will help you delete the posts automatically.
 
 == Changelog ==
 
+= 3.7.5 =
+* Fixed: the table position in "Redirects" was moving with the scroll.
+* Fixed: the link "Edit" in "Redirects" was redirecting to the start of the table when on another page.
+
 = 3.7.3 =
 * Fixed: "Blank screen" on the plugin page.
 * Changed: Description in "Show hidden Custom Post Types" option in "Filters".
