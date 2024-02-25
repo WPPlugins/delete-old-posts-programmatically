@@ -59,9 +59,9 @@ class Enqueue_Assets {
 				require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 			}
 			$plugin_data = get_plugin_data( dirname(__DIR__, 1) . '/' . basename(dirname(__DIR__, 1)) . '.php' );
-		
-			if( isset($plugin_data['Version']) ) return $plugin_data['Version'];
-			else return '';
+			
+			if( isset($plugin_data['Version']) && $plugin_data['Version'] != '' ) return $plugin_data['Version'];
+			else return date('d_m_Y_H');
 		}
 	}
 }

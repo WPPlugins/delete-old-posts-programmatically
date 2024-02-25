@@ -96,6 +96,9 @@ The plugin will help you delete the posts automatically.
 
 == Changelog ==
 
+= 3.7.6 =
+* Fixed: the plugin's style is not updating on multisite.
+
 = 3.7.5 =
 * Fixed: the table position in "Redirects" was moving with the scroll.
 * Fixed: the link "Edit" in "Redirects" was redirecting to the start of the table when on another page.
