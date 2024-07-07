@@ -7,18 +7,17 @@
  * Author URI:  https://wpmagic.cloud
  * License:     GPL3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
- * Version:     3.7.6
+ * Version:     3.8.0
  * Text Domain: delete-old-posts
  *
  * @package headless-cms
  */
-use  DEL\OLD\Posts\Cls ;
-use  DEL\OLD\Posts\Cls\Assets ;
+use DEL\OLD\Posts\Cls;
+use DEL\OLD\Posts\Cls\Assets;
 // If this file is accessed directory, then abort.
 if ( !defined( 'WPINC' ) ) {
     die;
 }
-
 if ( function_exists( 'dop_fs' ) ) {
     dop_fs()->set_basename( false, __FILE__ );
 } else {
@@ -27,13 +26,10 @@ if ( function_exists( 'dop_fs' ) ) {
     /*******************
      * freemius
      * *************** */
-    
     if ( !function_exists( 'dop_fs' ) ) {
         // Create a helper function for easy SDK access.
-        function dop_fs()
-        {
-            global  $dop_fs ;
-            
+        function dop_fs() {
+            global $dop_fs;
             if ( !isset( $dop_fs ) ) {
                 // Include Freemius SDK.
                 require_once dirname( __FILE__ ) . '/freemius/start.php';
@@ -47,22 +43,20 @@ if ( function_exists( 'dop_fs' ) ) {
                     'has_addons'     => false,
                     'has_paid_plans' => true,
                     'menu'           => array(
-                    'slug'    => 'delete-old-posts',
-                    'support' => false,
-                ),
+                        'slug'    => 'delete-old-posts',
+                        'support' => false,
+                    ),
                     'is_live'        => true,
                 ) );
             }
-            
             return $dop_fs;
         }
-        
+
         // Init Freemius.
         dop_fs();
         // Signal that SDK was initiated.
         do_action( 'dop_fs_loaded' );
     }
-    
     // ... Plugin's main file logic ...
     /********************
      * Main Plugin Code
@@ -77,20 +71,18 @@ if ( function_exists( 'dop_fs' ) ) {
      * Set the plugin in motion.
      */
     add_action( 'plugins_loaded', 'deloldp_class_load' );
-    function deloldp_class_load()
-    {
+    function deloldp_class_load() {
         new Assets\Enqueue_Assets();
         new Cls\Delete_Old_Posts();
         new Cls\Delete_Old_Posts_Filters();
         new Cls\Delete_Old_Posts_Redirects();
     }
-    
+
     /**
      * add plugin translations
      */
     add_action( 'init', 'delop_load_textdomain' );
-    function delop_load_textdomain()
-    {
+    function delop_load_textdomain() {
         load_plugin_textdomain( 'delete-old-posts', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 

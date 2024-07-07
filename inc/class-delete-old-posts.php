@@ -5,48 +5,44 @@ namespace DEL\OLD\Posts\Cls;
 /**
  * Make the plugin class.
  */
-class Delete_Old_Posts
-{
+class Delete_Old_Posts {
     /**
      * Hooks init (nothing else) and calls things that need to run right away.
      */
-    public function __construct()
-    {
-        add_action( 'admin_menu', [ $this, 'deloldp_custom_menu_page' ] );
-        add_filter( 'plugin_action_links_delete-old-posts/delete-old-posts.php', [ $this, 'deloldp_settings_link' ] );
+    public function __construct() {
+        add_action( 'admin_menu', [$this, 'deloldp_custom_menu_page'] );
+        add_filter( 'plugin_action_links_delete-old-posts/delete-old-posts.php', [$this, 'deloldp_settings_link'] );
         // add scheduled task
-        add_filter( 'cron_schedules', [ $this, 'deloldp_add_cron_interval' ] );
-        add_action( 'deloldp_cron_delete_old_posts', [ $this, 'deloldp_cron_exec' ] );
+        add_filter( 'cron_schedules', [$this, 'deloldp_add_cron_interval'] );
+        add_action( 'deloldp_cron_delete_old_posts', [$this, 'deloldp_cron_exec'] );
         if ( !wp_next_scheduled( 'deloldp_cron_delete_old_posts' ) ) {
             wp_schedule_event( time(), 'fifteen_seconds', 'deloldp_cron_delete_old_posts' );
         }
         // delete scheduled tasks when deactivated
-        register_deactivation_hook( plugin_dir_path( dirname( __FILE__, 1 ) ), [ $this, 'deloldp_deactivate' ] );
+        register_deactivation_hook( plugin_dir_path( dirname( __FILE__, 1 ) ), [$this, 'deloldp_deactivate'] );
         // Not like register_uninstall_hook(), you do NOT have to use a static function.
-        dop_fs()->add_action( 'after_uninstall', [ $this, 'deloldp_deleted' ] );
+        dop_fs()->add_action( 'after_uninstall', [$this, 'deloldp_deleted'] );
     }
-    
+
     /**
      * add a custom menu in admin menu
      */
-    function deloldp_custom_menu_page()
-    {
+    function deloldp_custom_menu_page() {
         $deloldp_menu = add_menu_page(
             __( 'Delete old posts', 'delete-old-posts' ),
             esc_html__( 'Delete old posts', 'delete-old-posts' ),
             'manage_options',
             'delete-old-posts',
-            array( $this, 'deloldp_PluginPage' ),
+            array($this, 'deloldp_PluginPage'),
             'dashicons-trash',
             5
         );
     }
-    
+
     /**
      * add settings link to plugin in the list of plugins
      */
-    function deloldp_settings_link( $links )
-    {
+    function deloldp_settings_link( $links ) {
         // Build and escape the URL.
         $url = esc_url( add_query_arg( 'page', 'delete-old-posts', get_admin_url() . 'admin.php' ) );
         // Create the link.
@@ -55,32 +51,29 @@ class Delete_Old_Posts
         array_push( $links, $settings_link );
         return $links;
     }
-    
+
     /**
      * create an alert
      */
-    function deloldp_makeAlert( $alertText = '', $alertStyle = 'success', $alertClose = 'is-dismissible' )
-    {
+    function deloldp_makeAlert( $alertText = '', $alertStyle = 'success', $alertClose = 'is-dismissible' ) {
         $alert = '
         <div class="notice notice-' . $alertStyle . ' ' . $alertClose . '">
             <p>' . $alertText . '</p>
         </div>';
         return $alert;
     }
-    
+
     /*
      * trim words
      */
-    private function deloldp_TrimWords( $s, $limit = 3 )
-    {
+    private function deloldp_TrimWords( $s, $limit = 3 ) {
         return preg_replace( '/((\\w+\\W*){' . ($limit - 1) . '}(\\w+))(.*)/', '${1}', $s );
     }
-    
+
     /**
      * create a dropdown
      */
-    public function deloldp_Dropdown()
-    {
+    public function deloldp_Dropdown() {
         ?>
         <div x-data="{ open: false }" class="p-6 bg-gray-200 m-3.5">
             <button @click="open = true">Open Dropdown</button>
@@ -95,23 +88,20 @@ class Delete_Old_Posts
         </div>
         <?php 
     }
-    
+
     /**
      * function to display on Plugin Page
      */
-    public function deloldp_PluginPage()
-    {
+    public function deloldp_PluginPage() {
         /**
          * check if user have the rights to delete posts
          */
-        
         if ( !current_user_can( 'delete_posts' ) & !current_user_can( 'delete_others_posts' ) ) {
             esc_html_e( "You don't have rights to delete the posts.", "delete-old-posts" );
             // exit
             return;
         }
-        
-        global  $dop_fs ;
+        global $dop_fs;
         $displayInfoTop = false;
         $pluginOptionArray = array();
         $postDeleteDays = 9999;
@@ -121,20 +111,16 @@ class Delete_Old_Posts
          * process the post data
          */
         if ( isset( $_POST['deloldp-post-days'] ) ) {
-            
             if ( !isset( $_POST['secured-delete-old-posts'] ) || !wp_verify_nonce( $_POST['secured-delete-old-posts'], 'start-delete-old-posts' ) ) {
                 esc_html__( 'Sorry, the security key did not verify.', 'delete-old-posts' );
                 exit;
             } else {
                 // process form data
-                
                 if ( $_POST['deloldp-post-days'] > 0 ) {
                     // save the desired post date in option
                     $pluginOptionArray['deloldpDays'] = (int) sanitize_text_field( $_POST['deloldp-post-days'] );
-                    
                     if ( $dop_fs->can_use_premium_code() ) {
                         // save skiptrash to option
-                        
                         if ( !isset( $_POST['deloldp-post-skiptrash'] ) ) {
                             $pluginOptionArray['deloldpSkiptrash'] = 0;
                         } else {
@@ -142,9 +128,7 @@ class Delete_Old_Posts
                                 $pluginOptionArray['deloldpSkiptrash'] = 1;
                             }
                         }
-                        
                         // save number of posts to delete
-                        
                         if ( !isset( $_POST['deloldp-posts-number'] ) ) {
                             $pluginOptionArray['deloldpPostsNr'] = 1;
                         } else {
@@ -152,11 +136,8 @@ class Delete_Old_Posts
                                 $pluginOptionArray['deloldpPostsNr'] = (int) sanitize_text_field( $_POST['deloldp-posts-number'] );
                             }
                         }
-                    
                     }
-                    
                     // save redirection to option
-                    
                     if ( !isset( $_POST['deloldp-post-redirect'] ) ) {
                         $pluginOptionArray['deloldpRedirect'] = 0;
                     } else {
@@ -164,9 +145,7 @@ class Delete_Old_Posts
                             $pluginOptionArray['deloldpRedirect'] = 1;
                         }
                     }
-                    
                     // save start/ stop deleting posts option
-                    
                     if ( !isset( $_POST['toggledelete'] ) ) {
                         $pluginOptionArray['toggledelete'] = 0;
                     } else {
@@ -174,7 +153,6 @@ class Delete_Old_Posts
                             $pluginOptionArray['toggledelete'] = 1;
                         }
                     }
-                    
                     // save fixed date to option
                     if ( isset( $_POST['deloldp-fix-date'] ) & isset( $_POST['date'] ) ) {
                         $pluginOptionArray['deloldpFixDate'] = sanitize_text_field( $_POST['date'] );
@@ -183,11 +161,9 @@ class Delete_Old_Posts
                     $this->saveOption( $pluginOptionArray );
                 } else {
                     // display info
-                    echo  $this->deloldp_makeAlert( esc_html__( "Choose a date or specify the number of days for the posts to be deleted!", "delete-old-posts" ), "warning", "is-dismissible" ) ;
+                    echo $this->deloldp_makeAlert( esc_html__( "Choose a date or specify the number of days for the posts to be deleted!", "delete-old-posts" ), "warning", "is-dismissible" );
                 }
-            
             }
-        
         }
         // get user saved options
         $getOptionObject = get_option( 'deloldp-post-days-option' );
@@ -204,9 +180,7 @@ class Delete_Old_Posts
             $displayInfoTop = true;
         }
         $infoText = __( "Hint! Test out the list of deleted posts in the \"Filters\" menu, and when you're ready to begin deleting posts, activate the \"Start deleting posts\" option and click \"Save\". Note that no posts will be deleted until you take this action.", "delete-old-posts" );
-        
         if ( $displayInfoTop ) {
-            
             if ( $postDeleteDays > 0 & $postToggledelete == 1 ) {
                 $timezoneGmtOffset = get_option( 'gmt_offset' );
                 $timestampNextCronRun = wp_next_scheduled( 'deloldp_cron_delete_old_posts' );
@@ -229,11 +203,9 @@ class Delete_Old_Posts
                     }
                 }
             }
-            
             // show info on top
-            echo  $this->deloldp_makeAlert( $infoText, "info", "is-dismissible" ) ;
+            echo $this->deloldp_makeAlert( $infoText, "info", "is-dismissible" );
         }
-        
         // check if fixed date selected
         $fixDate = false;
         if ( is_object( $getOptionObject ) && property_exists( $getOptionObject, 'params' ) ) {
@@ -298,20 +270,18 @@ class Delete_Old_Posts
                                             x-on:input.debounce.1750="checkDays($event.target.value)" 
                                             class="w-20"
                                             <?php 
-        
         if ( !$fixDate ) {
             if ( is_object( $getOptionObject ) && property_exists( $getOptionObject, 'params' ) ) {
                 if ( $getOptionObject->params->deloldpDays > 0 ) {
-                    echo  " value='" . $getOptionObject->params->deloldpDays . "'" ;
+                    echo " value='" . $getOptionObject->params->deloldpDays . "'";
                 }
             }
         } else {
             // get the number of days between two dates
             $fixDateTimestamp = strtotime( $getOptionObject->params->deloldpFixDate );
             $datediff = time() - $fixDateTimestamp;
-            echo  " value='" . round( $datediff / (60 * 60 * 24) ) . "'" ;
+            echo " value='" . round( $datediff / (60 * 60 * 24) ) . "'";
         }
-        
         ?>
                                         />
                                         <?php 
@@ -452,14 +422,14 @@ class Delete_Old_Posts
                                             type="checkbox"
                                             value="<?php 
         if ( $fixDate ) {
-            echo  $getOptionObject->params->deloldpFixDate ;
+            echo $getOptionObject->params->deloldpFixDate;
         }
         ?>"
                                             name="deloldp-fix-date"
                                             id="fixdate"
                                             <?php 
         if ( $fixDate ) {
-            echo  ' checked' ;
+            echo ' checked';
         }
         ?>
                                         />
@@ -492,7 +462,7 @@ class Delete_Old_Posts
                                         <?php 
         if ( is_object( $getOptionObject ) && property_exists( $getOptionObject, 'params' ) ) {
             if ( $getOptionObject->params->deloldpRedirect == 1 ) {
-                echo  ' checked' ;
+                echo ' checked';
             }
         }
         ?>
@@ -523,17 +493,15 @@ class Delete_Old_Posts
                                         name="deloldp-post-skiptrash"
                                         id="skiptrash"
                                         <?php 
-        
         if ( $dop_fs->can_use_premium_code() ) {
             if ( is_object( $getOptionObject ) && property_exists( $getOptionObject, 'params' ) ) {
                 if ( $getOptionObject->params->deloldpSkiptrash == 1 ) {
-                    echo  ' checked' ;
+                    echo ' checked';
                 }
             }
         } else {
-            echo  ' disabled' ;
+            echo ' disabled';
         }
-        
         ?>
                                     />
                                     <label for="skiptrash" class="text-red-600">
@@ -559,7 +527,7 @@ class Delete_Old_Posts
                                             name="deloldp-posts-number"
                                             <?php 
         if ( !$dop_fs->can_use_premium_code() ) {
-            echo  "disabled" ;
+            echo "disabled";
         }
         ?>
                                         >
@@ -579,11 +547,11 @@ class Delete_Old_Posts
         foreach ( $postNrs as $pnr ) {
             ?>
                                                 <option value="<?php 
-            echo  $pnr ;
+            echo $pnr;
             ?>" <?php 
-            echo  ( isset( $numberOfPostsToDelete ) && $numberOfPostsToDelete == $pnr ? 'selected="selected"' : '' ) ;
+            echo ( isset( $numberOfPostsToDelete ) && $numberOfPostsToDelete == $pnr ? 'selected="selected"' : '' );
             ?>><?php 
-            echo  $pnr ;
+            echo $pnr;
             ?></option>
                                                 <?php 
         }
@@ -603,16 +571,14 @@ class Delete_Old_Posts
                                     </div>
 
                                     <?php 
-        
         if ( !$dop_fs->can_use_premium_code() ) {
-            echo  '
-                                        <section>' . esc_html__( 'These options are available in the Professional version.', 'delete-old-posts' ) ;
-            echo  '
-                                            <a href="' . $dop_fs->get_upgrade_url() . '">' . '<u>' . esc_html__( 'Upgrade Now!', 'delete-old-posts' ) . '</u>' . '</a>' ;
-            echo  '
-                                        </section>' ;
+            echo '
+                                        <section>' . esc_html__( 'These options are available in the Professional version.', 'delete-old-posts' );
+            echo '
+                                            <a href="' . $dop_fs->get_upgrade_url() . '">' . '<u>' . esc_html__( 'Upgrade Now!', 'delete-old-posts' ) . '</u>' . '</a>';
+            echo '
+                                        </section>';
         }
-        
         ?>
 
                                     <section class="mx-8 mt-8 text-slate-500">
@@ -635,14 +601,12 @@ class Delete_Old_Posts
                 $toggledelete = true;
             }
         }
-        
         if ( !$toggledelete ) {
             esc_html_e( "Start", "delete-old-posts" );
         } else {
             esc_html_e( "Stop", "delete-old-posts" );
         }
-        
-        echo  "&nbsp;" ;
+        echo "&nbsp;";
         esc_html_e( "deleting the posts:", "delete-old-posts" );
         ?>
                                     <label class="switch ml-2">
@@ -653,7 +617,7 @@ class Delete_Old_Posts
                                             value="1" 
                                             <?php 
         if ( $toggledelete ) {
-            echo  "checked" ;
+            echo "checked";
         }
         ?>
                                         >
@@ -725,21 +689,21 @@ class Delete_Old_Posts
                             <?php 
         esc_html_e( 'Post published date:', 'delete-old-posts' );
         if ( isset( $post_delete_log['deleted_post_timestamp'] ) ) {
-            echo  "&nbsp;" . date( "d M Y h:i:s A", $post_delete_log['deleted_post_timestamp'] ) ;
+            echo "&nbsp;" . date( "d M Y h:i:s A", $post_delete_log['deleted_post_timestamp'] );
         }
         ?>
                             <br />
                             <?php 
         esc_html_e( 'Id:', 'delete-old-posts' );
-        echo  "&nbsp;" ;
+        echo "&nbsp;";
         if ( isset( $post_delete_log['deleted_post_id'] ) ) {
-            echo  $post_delete_log['deleted_post_id'] ;
+            echo $post_delete_log['deleted_post_id'];
         }
         ?>
                         </div>
                         <div class="tblrow">Title: <?php 
         if ( isset( $post_delete_log['deleted_post_title'] ) ) {
-            echo  $post_delete_log['deleted_post_title'] ;
+            echo $post_delete_log['deleted_post_title'];
         }
         ?></div>
                     </div>
@@ -749,36 +713,33 @@ class Delete_Old_Posts
 
         <?php 
     }
-    
+
     /**
      * add custom cron interval
      */
-    function deloldp_add_cron_interval( $schedules )
-    {
+    function deloldp_add_cron_interval( $schedules ) {
         $schedules['fifteen_seconds'] = array(
             'interval' => 15,
             'display'  => esc_html__( 'Every Fifteen Seconds' ),
         );
         return $schedules;
     }
-    
+
     /**
      * function to delete the cron job
      */
-    function deloldp_deactivate()
-    {
+    function deloldp_deactivate() {
         // delete plugin data
         delete_option( 'deloldp-post-days-option' );
         // error_log('plugin deactivated');
         $timestamp = wp_next_scheduled( 'deloldp_cron_delete_old_posts' );
         wp_unschedule_event( $timestamp, 'deloldp_cron_delete_old_posts' );
     }
-    
+
     /**
      * function exec. when cron run
      */
-    function deloldp_cron_exec()
-    {
+    function deloldp_cron_exec() {
         // error_log('cron running...');
         /**
          * check if user selected the option to start deleting the posts
@@ -793,12 +754,10 @@ class Delete_Old_Posts
             }
         }
         // get the posts to delete
-        
         if ( $startDeletingPosts ) {
             $nrOfPostsToGet = $this->getNumberOfPosts();
             $altPostsArray = $this->getAltestPostsObj( $nrOfPostsToGet );
         }
-        
         /**
          * delete the altest post
          * @return NULL | array
@@ -807,14 +766,13 @@ class Delete_Old_Posts
             $this->deletePosts( $altPostsArray, $getOptionObject );
         }
     }
-    
+
     /**
      * get the posts list
      * @param $nrOfPostsToGet - the number of posts to retrieve
      * @return post object
      */
-    function getAltestPostObj( $nrOfPostsToGet = 1 )
-    {
+    function getAltestPostObj( $nrOfPostsToGet = 1 ) {
         $post_list = array();
         // set sql query vars
         $postTypes = $this->formatSQLParam( 'postType' );
@@ -856,14 +814,13 @@ class Delete_Old_Posts
         }
         return $post_list;
     }
-    
+
     /**
      * get the custom posts list
      * @param $nrOfPostsToGet - the number of posts to retrieve
      * @return post object
      */
-    function getAltestCustomPostObj( $nrOfPostsToGet = 1 )
-    {
+    function getAltestCustomPostObj( $nrOfPostsToGet = 1 ) {
         $custom_post_list = array();
         // set sql query vars
         $customPostTypes = $this->formatSQLParam( 'customPostTypes' );
@@ -901,12 +858,11 @@ class Delete_Old_Posts
         }
         return $custom_post_list;
     }
-    
+
     /**
      * make user choosed days in a timestamp
      */
-    function userDaysToTimestamp()
-    {
+    function userDaysToTimestamp() {
         $getOptionObject = get_option( 'deloldp-post-days-option' );
         // check if fixed date selected
         $fixDate = false;
@@ -930,7 +886,6 @@ class Delete_Old_Posts
                 }
                 break;
         }
-        
         if ( isset( $deleteSavedDays ) && is_int( $deleteSavedDays ) ) {
             $post2DelTimestamp = strtotime( "-" . $deleteSavedDays . ' days' );
             /** 
@@ -947,15 +902,13 @@ class Delete_Old_Posts
             );
             return $post2DelTimestamp00;
         }
-        
         return false;
     }
-    
+
     /**
      * save options - save plugin data
      */
-    function saveOption( $optionValue = array() )
-    {
+    function saveOption( $optionValue = array() ) {
         $myOptions = new \stdClass();
         $myOptions->name = 'deloldp-post-days-option';
         $myOptions->params = (object) $this->sanitize_text_or_array_field( $optionValue );
@@ -964,7 +917,7 @@ class Delete_Old_Posts
          */
         return update_option( 'deloldp-post-days-option', $myOptions );
     }
-    
+
     /**
      * Recursive sanitation for text or array
      * 
@@ -972,47 +925,39 @@ class Delete_Old_Posts
      * @since  0.1
      * @return mixed
      */
-    function sanitize_text_or_array_field( $array_or_string )
-    {
-        
+    function sanitize_text_or_array_field( $array_or_string ) {
         if ( is_string( $array_or_string ) ) {
             $array_or_string = sanitize_text_field( $array_or_string );
         } elseif ( is_array( $array_or_string ) ) {
             foreach ( $array_or_string as $key => &$value ) {
-                
                 if ( is_array( $value ) ) {
                     $value = $this->sanitize_text_or_array_field( $value );
                 } else {
                     $value = sanitize_text_field( $value );
                 }
-            
             }
         }
-        
         return $array_or_string;
     }
-    
+
     /**
      * Make some actions when the plugin is removed
      */
-    function deloldp_deleted()
-    {
+    function deloldp_deleted() {
         return true;
     }
-    
+
     /**
      * Save deleted posts data in an option and use it to rediect traffic
      * 
      * @param $deletedPostData (array)
      */
-    function saveToRedirectOpt( $deletedPostData )
-    {
+    function saveToRedirectOpt( $deletedPostData ) {
         // check if option to redirect the deleted posts is checked
         $deloldpRedirect_opt = get_option( 'deloldp-post-days-option' );
         if ( is_object( $deloldpRedirect_opt ) && property_exists( $deloldpRedirect_opt->params, 'deloldpRedirect' ) ) {
             if ( $deloldpRedirect_opt->params->deloldpRedirect == 1 ) {
                 // option checked - save the redirect
-                
                 if ( is_object( $deletedPostData ) ) {
                     // update deletedpostredirectsopt
                     $deletedpostredirectsopt = get_option( 'deletedpostredirectsopt' );
@@ -1024,48 +969,45 @@ class Delete_Old_Posts
                     array_unique( $deletedpostredirectsopt );
                     update_option( 'deletedpostredirectsopt', $deletedpostredirectsopt );
                 }
-            
             }
         }
     }
-    
+
     /**
      * Create help tooltips
      */
-    function generateHelpTooltip( $helpTxt, $tooltipClass = '', $tooltipTxtClass = '' )
-    {
+    function generateHelpTooltip( $helpTxt, $tooltipClass = '', $tooltipTxtClass = '' ) {
         ?>
         <span 
             class="dashicons dashicons-editor-help has-tooltip <?php 
-        echo  $tooltipClass ;
+        echo $tooltipClass;
         ?>"
             x-on:mouseover="tooltip = true" 
             x-on:mouseleave="tooltip = false"
         >
             <span class='tooltip rounded shadow-lg bg-gray-100 p-3 text-sm font-sans -mt-8 max-w-md <?php 
-        echo  $tooltipTxtClass ;
+        echo $tooltipTxtClass;
         ?>'>
                 <?php 
-        echo  $helpTxt ;
+        echo $helpTxt;
         ?>
             </span>
         </span>
         <?php 
     }
-    
+
     /**
      * format the SQL parameters used to fetch the posts to be deleted
      * @param $what -> define what parameter to return
      * @return array | string
      */
-    function formatSQLParam( $what = '', $cpt = '' )
-    {
+    function formatSQLParam( $what = '', $cpt = '' ) {
         // get filters options saved values
         $delop_filters = get_option( 'delop_filters' );
         switch ( $what ) {
             case 'postType':
                 // default post type = post
-                $postTypes = array( 'post' );
+                $postTypes = array('post');
                 // check if only custom post types selected
                 if ( is_array( $delop_filters ) && isset( $delop_filters['cpt'] ) && is_array( $delop_filters['cpt'] ) && !in_array( 'post', $delop_filters['cpt'] ) ) {
                     $postTypes = 'skip';
@@ -1074,12 +1016,11 @@ class Delete_Old_Posts
             case 'customPostTypes':
                 $customPostTypes = 'skip';
                 // if user selected the post types just return the cpt array
-                
                 if ( is_array( $delop_filters ) && isset( $delop_filters['cpt'] ) ) {
                     $customPostTypes = $delop_filters['cpt'];
                     // delete post in cpt array
                     if ( ($post_val_key = array_search( 'post', $customPostTypes )) !== false ) {
-                        unset( $customPostTypes[$post_val_key] );
+                        unset($customPostTypes[$post_val_key]);
                     }
                     // check if any post left in the cpt array
                     if ( count( $customPostTypes ) == 0 ) {
@@ -1087,7 +1028,6 @@ class Delete_Old_Posts
                     }
                     return $customPostTypes;
                 }
-            
             case 'post_status':
                 $post_status = array();
                 if ( is_array( $delop_filters ) && isset( $delop_filters['cpt_type'] ) && is_array( $delop_filters['cpt_type'] ) ) {
@@ -1112,7 +1052,6 @@ class Delete_Old_Posts
                 $postTax = array();
                 if ( isset( $cpt ) && is_string( $cpt ) && $cpt != '' ) {
                     // check if cpt specified - needed to check if the taxonomies are registered for (belongs to) the cpt
-                    
                     if ( is_array( $delop_filters ) && isset( $delop_filters['tax_input'] ) && is_array( $delop_filters['tax_input'] ) ) {
                         // format the taxonomy array like this
                         // array(
@@ -1144,7 +1083,6 @@ class Delete_Old_Posts
                             }
                         }
                     }
-                
                 }
                 return $postTax;
             case 'relation':
@@ -1163,7 +1101,6 @@ class Delete_Old_Posts
             case 'search_keywords':
                 $search_keywords = '';
                 if ( is_array( $delop_filters ) ) {
-                    
                     if ( isset( $delop_filters['search_keyword'] ) && $delop_filters['search_keyword'] != '' ) {
                         $search_keywords = sanitize_text_field( $delop_filters['search_keyword'] );
                         // check if negative keywords exists
@@ -1171,18 +1108,16 @@ class Delete_Old_Posts
                             $search_keywords = $search_keywords . ' -' . sanitize_text_field( $delop_filters['search_keyword_negativ'] );
                         }
                     }
-                
                 }
                 return $search_keywords;
         }
         return '';
     }
-    
+
     /**
      * get the old posts to delete array
      */
-    function getAltestPostsObj( $nrOfPostsToGet )
-    {
+    function getAltestPostsObj( $nrOfPostsToGet ) {
         $altPostsFinalArray = array();
         // get the default posts list
         $altPostsArray = $this->getAltestPostObj( $nrOfPostsToGet );
@@ -1209,15 +1144,13 @@ class Delete_Old_Posts
         // if NULL returned
         return $postsDeleted;
     }
-    
+
     /**
      * retrieve the number of post to delete
      */
-    function getNumberOfPosts()
-    {
-        global  $dop_fs ;
+    function getNumberOfPosts() {
+        global $dop_fs;
         $nrOfPostsToGet = 1;
-        
         if ( $dop_fs->can_use_premium_code() ) {
             $getOptionObject = get_option( 'deloldp-post-days-option' );
             if ( is_object( $getOptionObject ) && property_exists( $getOptionObject, 'params' ) ) {
@@ -1226,17 +1159,15 @@ class Delete_Old_Posts
                 }
             }
         }
-        
         return $nrOfPostsToGet;
     }
-    
+
     /**
      * log var_dump errors
      * you can only echo the results you have to capture the output buffer with ob_start(), assign it to a variable, 
      * and then clean the buffer with ob_end_clean() allowing you to write the resulting variable to the error_log
      */
-    function var_error_log( $object = null )
-    {
+    function var_error_log( $object = null ) {
         ob_start();
         // start buffer capture
         var_dump( $object );
@@ -1248,16 +1179,15 @@ class Delete_Old_Posts
         error_log( $contents );
         // log contents of the result of var_dump( $object )
     }
-    
+
     /**
      * delete the posts
      * @param  array $altPostsArray     = array of posts selected from DB
      * @param object $getOptionObject   = saved plugin options
      * @param true|false $action        -> true = delete the posts | false = test (return the list of posts to delete)
      */
-    function deletePosts( $altPostsArray, $getOptionObject, $action = true )
-    {
-        global  $dop_fs ;
+    function deletePosts( $altPostsArray, $getOptionObject, $action = true ) {
+        global $dop_fs;
         // get the user delete days
         $postDeleteDaysTime = $this->userDaysToTimestamp();
         /** check if number of days was set */
@@ -1266,7 +1196,6 @@ class Delete_Old_Posts
         }
         // posts nr. of days to be deleted not defined - exit
         // error_log("Time: " . date("d M Y", $postDeleteDaysTime));
-        
         if ( isset( $altPostsArray ) && is_array( $altPostsArray ) ) {
             $i = 0;
             $deletedPostsArray = array();
@@ -1274,10 +1203,8 @@ class Delete_Old_Posts
             $delop_filters = get_option( 'delop_filters' );
             $attached_img_opt = ( is_array( $delop_filters ) && isset( $delop_filters['attached_img'] ) ? $delop_filters['attached_img'] : '' );
             foreach ( $altPostsArray as $altPostDataObj ) {
-                
                 if ( is_object( $altPostDataObj ) ) {
                     $altPostTimestamp = strtotime( $altPostDataObj->post_date );
-                    
                     if ( $postDeleteDaysTime > $altPostTimestamp ) {
                         // save the last entry for log
                         if ( $i == count( $altPostsArray ) - 1 ) {
@@ -1294,7 +1221,6 @@ class Delete_Old_Posts
                         $i++;
                         // ======== delete post =========
                         $deletePostSkipTrash = false;
-                        
                         if ( $dop_fs->can_use_premium_code() ) {
                             // check if skipTrash is set
                             $skipTrashOption = 0;
@@ -1307,19 +1233,15 @@ class Delete_Old_Posts
                                 $deletePostSkipTrash = true;
                             }
                         }
-                        
                         // delete the post
                         if ( isset( $altPostDataObj->ID ) ) {
-                            
                             if ( $action ) {
                                 // delete the post
-                                
                                 if ( $deletePostSkipTrash ) {
                                     $deletePostResult = wp_delete_post( (int) $altPostDataObj->ID, $deletePostSkipTrash );
                                 } else {
                                     $deletePostResult = wp_trash_post( (int) $altPostDataObj->ID );
                                 }
-                                
                                 //cpt are not trashed with wp_delete_post
                             } else {
                                 /**
@@ -1327,7 +1249,6 @@ class Delete_Old_Posts
                                  */
                                 $deletedPostsArray[] = $altPostDataObj;
                             }
-                        
                         }
                         /**
                          * Save deleted post data in an option to redirect it later to a similar post if old post URL called
@@ -1336,23 +1257,19 @@ class Delete_Old_Posts
                             $this->saveToRedirectOpt( $altPostDataObj );
                         }
                     }
-                
                 }
-            
             }
             if ( !$action ) {
                 // return the array with posts that normally would have been deleted
                 return $deletedPostsArray;
             }
         }
-    
     }
-    
+
     /**
      * Return the Filter's form Post Vars.
      */
-    function getFiltersOpt( $whatToReturn = '', $nestedarray = '' )
-    {
+    function getFiltersOpt( $whatToReturn = '', $nestedarray = '' ) {
         // delete_option('delop_filters');
         // get filters options saved values
         $delop_filters = get_option( 'delop_filters' );
@@ -1363,19 +1280,18 @@ class Delete_Old_Posts
             return $delop_filters[trim( $whatToReturn )][trim( $nestedarray )];
         }
         // if the options are empty return the default post type
-        if ( empty($delop_filters) && $whatToReturn == 'cpt' ) {
-            return array( 'post' );
+        if ( empty( $delop_filters ) && $whatToReturn == 'cpt' ) {
+            return array('post');
         }
         // no data saved for the request
         return false;
     }
-    
+
     /**
      * Check if we are on specific page
      */
-    function delop_checkIfPage( $requestedPage )
-    {
-        global  $wp ;
+    function delop_checkIfPage( $requestedPage ) {
+        global $wp;
         /**
          * get the page url
          */

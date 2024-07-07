@@ -2,7 +2,7 @@
 Contributors: wpmagics, freemius
 Tags: delete, bulk, clean, delete posts, bulk delete posts, delete all, mass delete, delete posts by users, delete media, delete post by taxonomy, wp clean, bulk posts delete, delete all posts, trash, delete with condition, delete with filter, remove
 Requires at least: 5.7
-Tested up to: 6.4
+Tested up to: 6.5
 Requires PHP: 7.0
 Stable tag: 3.7
 License: GPL3
@@ -95,6 +95,15 @@ The plugin will help you delete the posts automatically.
 
 
 == Changelog ==
+
+= 3.8.0 =
+* Updated SDK to the latest version.
+* Fixed: The categories do not appear in the list for all selected post types.
+* Added: Updated the "post status" with values according to the custom posts installed.
+
+= 3.7.7 =
+* Updated Freemius SDK to the latest version.
+* Tested with version 6.5
 
 = 3.7.6 =
 * Fixed: the plugin's style is not updating on multisite.

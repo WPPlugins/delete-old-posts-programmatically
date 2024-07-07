@@ -5,16 +5,16 @@ namespace DEL\OLD\Posts\Cls;
 /**
  * Make the plugin class.
  */
-class Delete_Old_Posts_Filters extends Delete_Old_Posts
-{
-    private  $colors ;
-    private  $bcolors ;
+class Delete_Old_Posts_Filters extends Delete_Old_Posts {
+    private $colors;
+
+    private $bcolors;
+
     /**
      * Hooks init (nothing else) and calls things that need to run right away.
      */
-    public function __construct()
-    {
-        add_action( 'admin_menu', [ $this, 'deloldp_custom_menu_page' ] );
+    public function __construct() {
+        add_action( 'admin_menu', [$this, 'deloldp_custom_menu_page'] );
         $this->colors = array(
             'decoration-sky-600 text-sky-600',
             'decoration-red-600 text-red-600',
@@ -40,12 +40,11 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
             'border-lime-200'
         );
     }
-    
+
     /**
      * add a custom menu in admin menu
      */
-    function deloldp_custom_menu_page()
-    {
+    function deloldp_custom_menu_page() {
         // Add submenu page with same slug as parent to ensure no duplicates
         $deloldp_filters_submenu = add_submenu_page(
             'delete-old-posts',
@@ -53,15 +52,14 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
             esc_html__( 'Filters', 'delete-old-posts' ),
             'manage_options',
             'delete-old-posts-filters',
-            [ $this, 'deloldpFilters' ]
+            [$this, 'deloldpFilters']
         );
     }
-    
+
     /**
      * Create filters page
      */
-    function deloldpFilters()
-    {
+    function deloldpFilters() {
         /**
          * Handle the Filter's form data saving 
          */
@@ -74,24 +72,21 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         ?></h2>
                 <?php 
         // display info
-        echo  $this->deloldp_makeAlert( esc_html__( "Select which filters you would like to apply when deleting your posts from the options below.", "delete-old-posts" ), "info", "is-dismissible" ) ;
+        echo $this->deloldp_makeAlert( esc_html__( "Select which filters you would like to apply when deleting your posts from the options below.", "delete-old-posts" ), "info", "is-dismissible" );
         ?>
             </div>
             <div class="max-w-full bg-white border border-inherit p-8 mr-5">
                 <form method="post" action="">
                     <div class="flex flex-row flex-wrap gap-5">
                         <?php 
-        
         if ( current_user_can( 'delete_posts' ) & current_user_can( 'delete_others_posts' ) ) {
             esc_html_e( "\n                                Once you've decided on the number of days in the past that posts should automatically be deleted, you can refine the criteria for deletion even further. If you want to delete posts of only one type, posts in specific categories, or posts with one or more taxonomies (for custom post types), simply select the appropriate options below. Any posts published before the date you have chosen will then be filtered to make sure only those meeting your additional criteria are deleted. This way, you can be sure that only the posts you want removed are deleted.\n                                ", "delete-old-posts" );
             $this->delop_get_form_input( 'cpt' );
             $this->delop_get_form_input( 'cpt_type' );
-            
             if ( current_user_can( 'manage_categories' ) ) {
                 $this->delop_get_form_input( 'categories' );
                 $this->delop_get_form_input( 'relation' );
             }
-            
             if ( current_user_can( 'list_users' ) ) {
                 $this->delop_get_form_input( 'users' );
             }
@@ -101,7 +96,6 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         } else {
             esc_html_e( "You don't have rights to delete the posts.", "delete-old-posts" );
         }
-        
         ?>
                         <div class="w-full flex items-center">
                             <div class="w-full text-right">
@@ -127,40 +121,34 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         </section>
         <?php 
     }
-    
+
     /**
      * Handle the Filter's form change
      */
-    function filtersFormSave()
-    {
+    function filtersFormSave() {
         // check if filters form was just saved
-        
         if ( isset( $_POST['delop_nonce_filters'] ) && wp_verify_nonce( $_POST['delop_nonce_filters'], 'delop_filters_save' ) ) {
             // sanitize $_POST vars
             $filtersOptions = ( isset( $_POST ) ? (array) $_POST : array() );
             $filtersOptions = filter_var_array( $filtersOptions );
             // check if any post type selected (at least the default post type have to be selected)
-            
-            if ( !isset( $filtersOptions['cpt'] ) || isset( $filtersOptions['cpt'] ) && empty($filtersOptions['cpt']) ) {
+            if ( !isset( $filtersOptions['cpt'] ) || isset( $filtersOptions['cpt'] ) && empty( $filtersOptions['cpt'] ) ) {
                 // set the default post
-                $filtersOptions['cpt'] = array( 'post' );
-                echo  $this->deloldp_makeAlert( esc_html__( "At least one post type has to be selected. The default post type have been automatically selected.", "delete-old-posts" ), "warning", "is-dismissible" ) ;
+                $filtersOptions['cpt'] = array('post');
+                echo $this->deloldp_makeAlert( esc_html__( "At least one post type has to be selected. The default post type have been automatically selected.", "delete-old-posts" ), "warning", "is-dismissible" );
             }
-            
             // save Filters option into an Option
             update_option( 'delop_filters', $filtersOptions );
             // show a list with deleted posts. Test the filter.
             $this->tryFilter();
         }
-    
     }
-    
+
     /**
      * Create form inputs
      */
-    function delop_get_form_input( $inputName )
-    {
-        global  $dop_fs ;
+    function delop_get_form_input( $inputName ) {
+        global $dop_fs;
         switch ( $inputName ) {
             case 'cpt':
                 ?>
@@ -186,14 +174,14 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 ?>
                     <div class='m-2 max-h-56 overflow-y-scroll'>
                         <?php 
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Choose the post type:', 'delete-old-posts' );
-                echo  "</div>" ;
-                echo  "\n                        <label class='block my-2'>\n                            <input type='checkbox' name='cpt[]' value='post'" ;
-                if ( empty($cpts) || isset( $cpts ) && is_array( $cpts ) && array_search( 'post', $cpts ) !== false ) {
-                    echo  "checked" ;
+                echo "</div>";
+                echo "\n                        <label class='block my-2'>\n                            <input type='checkbox' name='cpt[]' value='post'";
+                if ( empty( $cpts ) || isset( $cpts ) && is_array( $cpts ) && array_search( 'post', $cpts ) !== false ) {
+                    echo "checked";
                 }
-                echo  "/>\n                            <span class='underline " . $this->colors[0] . " ml-1 decoration-2'>\n                                Post\n                            </span>\n                        </label>" ;
+                echo "/>\n                            <span class='underline " . $this->colors[0] . " ml-1 decoration-2'>\n                                Post\n                            </span>\n                        </label>";
                 $cptColor = 1;
                 if ( is_array( $getCustomPostTypes ) ) {
                     foreach ( $getCustomPostTypes as $customPostType ) {
@@ -201,17 +189,17 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                         if ( isset( $cpts ) && is_array( $cpts ) && array_search( $customPostType, $cpts ) !== false ) {
                             $checked = true;
                         }
-                        echo  "\n                            <label class='block my-2'>\n                                <input type='checkbox' name='cpt[]' value='" . $customPostType . "'" ;
+                        echo "\n                            <label class='block my-2'>\n                                <input type='checkbox' name='cpt[]' value='" . $customPostType . "'";
                         if ( $checked ) {
-                            echo  "checked" ;
+                            echo "checked";
                         }
-                        echo  " />\n                                <span class='ml-1 " ;
-                        echo  ( $checked && isset( $this->colors[$cptColor] ) ? $this->colors[$cptColor] . ' underline decoration-2' : '' ) ;
-                        echo  "'>\n                                    " . ucfirst( str_replace( "_", " ", $customPostType ) ) . "\n                                </span>\n                            </label>" ;
+                        echo " />\n                                <span class='ml-1 ";
+                        echo ( $checked && isset( $this->colors[$cptColor] ) ? $this->colors[$cptColor] . ' underline decoration-2' : '' );
+                        echo "'>\n                                    " . ucfirst( str_replace( "_", " ", $customPostType ) ) . "\n                                </span>\n                            </label>";
                         $cptColor++;
                     }
                 }
-                echo  "\n                    </div>" ;
+                echo "\n                    </div>";
                 ?>
                     <!-- Rounded switch -->
                     <?php 
@@ -226,7 +214,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                             value="1" 
                             <?php 
                 if ( $toggle_hidden_cpt ) {
-                    echo  "checked" ;
+                    echo "checked";
                 }
                 ?> 
                             class="sr-only peer"
@@ -240,6 +228,8 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 <?php 
                 break;
             case 'cpt_type':
+                $all_posts_statuses = get_post_stati();
+                unset($all_posts_statuses['trash'], $all_posts_statuses['preview'], $all_posts_statuses['auto-draft']);
                 ?>
                 <div class="border border-inherit p-7 relative delop-filter">
                     <span class="dashicons dashicons-post-status text-4xl mb-4"></span>
@@ -247,29 +237,21 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 $helpTxt = esc_html__( 'You can choose to delete only the posts by a specific status. The default status used is "publish".', 'delete-old-posts' );
                 $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
                 // Generate the checkboxes
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Choose the post status:', 'delete-old-posts' );
-                echo  "</div>" ;
-                $this->delopt_generate_check_box( 'publish', 'Publish' );
-                // $this->delopt_generate_check_box( 'future', 'Future' );
-                $this->delopt_generate_check_box( 'draft', 'Draft' );
-                $this->delopt_generate_check_box( 'pending', 'Pending' );
-                $this->delopt_generate_check_box( 'private', 'Private' );
+                echo "</div>";
+                if ( is_array( $all_posts_statuses ) ) {
+                    foreach ( $all_posts_statuses as $key => $posts_status ) {
+                        $this->delopt_generate_check_box( $key, ucfirst( $posts_status ) );
+                    }
+                }
                 ?>
                 </div>
                 <?php 
                 break;
             case 'categories':
-                // get all custom taxonomies
-                $args = array(
-                    'public'   => true,
-                    '_builtin' => false,
-                );
-                $allCustomTaxonomies = get_taxonomies( $args );
-                // add default category to taxonomies
-                $allCustomTaxonomies = array(
-                    'category' => 'category',
-                ) + $allCustomTaxonomies;
+                // get the list with checked post types
+                $getCustomPostTypes = $this->getFiltersOpt( 'cpt' );
                 /**
                  * Get all CPT
                  * Used to find the co;or index for the category box
@@ -283,101 +265,87 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                  * display a list of checkboxes for each taxonomy
                  * create the color for the taxonomy border to be the same as color used for the related custom post
                  */
-                // get the list with checked post types
-                $getCustomPostTypes = $this->getFiltersOpt( 'cpt' );
                 // get taxonomies for every checked post type
                 if ( is_array( $getCustomPostTypes ) ) {
                     foreach ( $getCustomPostTypes as $key => $cpt ) {
                         $cptTaxonomies[$key] = get_object_taxonomies( (string) $cpt );
                     }
                 }
+                // Convert multidimensional array into single array
+                $cptFlatTaxonomies = array_reduce( $cptTaxonomies, 'array_merge', array() );
+                $removeFromFlatTaxonomies = array('post_format', 'post_tag');
+                foreach ( $removeFromFlatTaxonomies as $removeFromFlatTaxonomiesVal ) {
+                    if ( array_search( $removeFromFlatTaxonomiesVal, $cptFlatTaxonomies ) !== false ) {
+                        $post_format_key = array_search( $removeFromFlatTaxonomiesVal, $cptFlatTaxonomies );
+                        unset($cptFlatTaxonomies[$post_format_key]);
+                    }
+                }
                 // list all categories and taxonomies
-                if ( is_array( $allCustomTaxonomies ) ) {
-                    foreach ( $allCustomTaxonomies as $category ) {
+                if ( is_array( $cptFlatTaxonomies ) ) {
+                    foreach ( $cptFlatTaxonomies as $category ) {
                         /**
                          * check if category is registered for the current cpt
+                         * Get the CP array index
                          */
-                        $catInTaxList = false;
-                        if ( isset( $cptTaxonomies ) && is_array( $cptTaxonomies ) ) {
-                            foreach ( $cptTaxonomies as $cptIndex => $taxCPTSelected ) {
-                                
-                                if ( in_array( $category, $taxCPTSelected ) ) {
-                                    $catInTaxList = true;
-                                    break;
-                                    // exit loop
-                                }
-                            
-                            }
-                        }
+                        $cptIndex = $this->delop_find_parent( $cptTaxonomies, $category );
                         /**
-                         * show category if it is in the list of registered taxonomies for the selected post type
+                         * find border color index for the box
+                         * need to be the same as the color of CPT in the list
                          */
-                        
-                        if ( $catInTaxList ) {
-                            /**
-                             * find border color index for the box
-                             * need to be the same as the color of CPT in the list
-                             */
-                            $getCPTKeyInAllCPTArray = $this->countArrayUntilTarget( $getAllCustomPostTypes, $getCustomPostTypes[$cptIndex] );
-                            // color index will be incremented with 1 (post is not in the CPT array so will need to be counted too)
-                            $borderColorIndex = ( $category != 'category' ? $getCPTKeyInAllCPTArray + 1 : 0 );
-                            ?>
-                        <div class="border p-7 relative max-w-xs <?php 
-                            echo  ( isset( $this->bcolors[$borderColorIndex] ) ? $this->bcolors[$borderColorIndex] : '' ) ;
-                            ?>  delop-filter">
-                            <span class="dashicons dashicons-category text-4xl mb-4"></span>
-                            <?php 
-                            $titleText = esc_html__( 'Choose taxonomies to filter the deleted %s.', 'delete-old-posts' );
-                            $helpText = esc_html__( 'You can choose to delete only the custom posts with specific taxonomies. If no taxonomy is selected, the custom posts with %s will be deleted.', 'delete-old-posts' );
-                            $strongText = "any taxonomy";
-                            
-                            if ( $category == 'category' ) {
-                                $titleText = esc_html__( 'Choose categories to filter the deleted posts.', 'delete-old-posts' );
-                                $helpText = esc_html__( 'You can choose to delete only the posts from specific categories. If selected, only post from the selected category (categories) will be deleted. If no category is selected, the posts from %s will be deleted.', 'delete-old-posts' );
-                                $strongText = "any category";
-                            }
-                            
-                            $helpTxt = sprintf( $helpText, '<strong>' . esc_html__( $strongText, "delete-old-posts" ) . '</strong>' );
-                            $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
-                            ?>
-                            <div class="mb-2 text-base">
-                                <?php 
-                            $custompostname = ucfirst( str_replace( "_", " ", $getCustomPostTypes[$cptIndex] ) );
-                            $getTaxName = get_taxonomy_labels( get_taxonomy( $category ) );
-                            echo  sprintf( esc_html__( $titleText, "delete-old-posts" ), "<strong>" . esc_html__( $custompostname, "delete-old-posts" ) . "</strong>" ) ;
-                            echo  "<br /><strong>" . $getTaxName->name . "</strong> " ;
-                            esc_html_e( "list:", 'delete-old-posts' );
-                            ?>
-                            </div>
-                            <div class="max-h-56 overflow-auto">
-                                <?php 
-                            $choosedCats = ( $category == 'category' ? $this->getFiltersOpt( 'post_category' ) : $this->getFiltersOpt( 'tax_input', $category ) );
-                            $choosedCats = ( is_array( $choosedCats ) ? $choosedCats : false );
-                            /**
-                             * Display checkboxes with categories
-                             */
-                            $cat = get_taxonomy( $category );
-                            
-                            if ( current_user_can( $cat->cap->assign_terms ) ) {
-                                // get selected categories if form was previous save
-                                $args = array(
-                                    'taxonomy'      => $category,
-                                    'hierarchical'  => true,
-                                    'title_li'      => '',
-                                    'hide_empty'    => false,
-                                    'selected_cats' => $choosedCats,
-                                    'popular_cats'  => false,
-                                    'checked_ontop' => true,
-                                );
-                                wp_terms_checklist( $post_id = 0, $args );
-                            }
-                            
-                            ?>
-                            </div>
-                        </div>
+                        $getCPTKeyInAllCPTArray = $this->countArrayUntilTarget( $getAllCustomPostTypes, $getCustomPostTypes[$cptIndex] );
+                        // color index will be incremented with 1 (post is not in the CPT array so will need to be counted too)
+                        $borderColorIndex = ( $category != 'category' ? $getCPTKeyInAllCPTArray + 1 : 0 );
+                        ?>
+                    <div class="border p-7 relative max-w-xs <?php 
+                        echo ( isset( $this->bcolors[$borderColorIndex] ) ? $this->bcolors[$borderColorIndex] : '' );
+                        ?>  delop-filter">
+                        <span class="dashicons dashicons-category text-4xl mb-4"></span>
                         <?php 
+                        $titleText = 'Choose taxonomies to filter the deleted %s.';
+                        $helpText = 'You can choose to delete only the custom posts with specific taxonomies. If no taxonomy is selected, the custom posts with %s will be deleted.';
+                        $strongText = "any taxonomy";
+                        if ( $category == 'category' ) {
+                            $titleText = 'Choose categories to filter the deleted posts.';
+                            $helpText = 'You can choose to delete only the posts from specific categories. If selected, only post from the selected category (categories) will be deleted. If no category is selected, the posts from %s will be deleted.';
+                            $strongText = "any category";
                         }
-                    
+                        $helpTxt = sprintf( $helpText, '<strong>' . esc_html__( $strongText, "delete-old-posts" ) . '</strong>' );
+                        $this->generateHelpTooltip( $helpTxt, 'w-full text-right absolute right-1 top-1', 'text-left right-1' );
+                        ?>
+                        <div class="mb-2 text-base">
+                            <?php 
+                        $custompostname = ucfirst( str_replace( "_", " ", $getCustomPostTypes[$cptIndex] ) );
+                        $getTaxName = get_taxonomy_labels( get_taxonomy( $category ) );
+                        echo sprintf( esc_html__( $titleText, "delete-old-posts" ), "<strong>" . esc_html__( $custompostname, "delete-old-posts" ) . "</strong>" );
+                        echo "<br /><strong>" . $getTaxName->name . "</strong> ";
+                        esc_html_e( "list:", 'delete-old-posts' );
+                        ?>
+                        </div>
+                        <div class="max-h-56 overflow-auto">
+                            <?php 
+                        $choosedCats = ( $category == 'category' ? $this->getFiltersOpt( 'post_category' ) : $this->getFiltersOpt( 'tax_input', $category ) );
+                        $choosedCats = ( is_array( $choosedCats ) ? $choosedCats : false );
+                        /**
+                         * Display checkboxes with categories
+                         */
+                        $cat = get_taxonomy( $category );
+                        if ( current_user_can( $cat->cap->assign_terms ) ) {
+                            // get selected categories if form was previous saved
+                            $args = array(
+                                'taxonomy'      => $category,
+                                'hierarchical'  => true,
+                                'title_li'      => '',
+                                'hide_empty'    => false,
+                                'selected_cats' => $choosedCats,
+                                'popular_cats'  => false,
+                                'checked_ontop' => true,
+                            );
+                            wp_terms_checklist( $post_id = 0, $args );
+                        }
+                        ?>
+                        </div>
+                    </div>
+                    <?php 
                     }
                 }
                 break;
@@ -386,7 +354,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 $usersFilter = $this->getFiltersOpt( 'userid' );
                 // get all users
                 $users = get_users( array(
-                    'fields' => array( 'ID' ),
+                    'fields' => array('ID'),
                 ) );
                 // list users
                 ?>
@@ -398,19 +366,19 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 ?>
                     <div class='m-2'>
                         <?php 
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Delete only the posts from specific users:', 'delete-old-posts' );
-                echo  "</div>" ;
-                echo  "\n                        <div class='max-h-56 overflow-auto'>" ;
+                echo "</div>";
+                echo "\n                        <div class='max-h-56 overflow-auto'>";
                 foreach ( $users as $user ) {
                     $userObj = get_user_by( 'ID', $user->ID );
-                    echo  "<label class='block my-2'><input type='checkbox' name='userid[]' value='" . $user->ID . "'" ;
+                    echo "<label class='block my-2'><input type='checkbox' name='userid[]' value='" . $user->ID . "'";
                     if ( isset( $usersFilter ) && is_array( $usersFilter ) && array_search( $user->ID, $usersFilter ) !== false ) {
-                        echo  "checked" ;
+                        echo "checked";
                     }
-                    echo  "/> " . $userObj->display_name . "</label>" ;
+                    echo "/> " . $userObj->display_name . "</label>";
                 }
-                echo  "\n                        </div>" ;
+                echo "\n                        </div>";
                 ?>
                     </div>
                 </div>
@@ -419,7 +387,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
             case 'relation':
                 // get saved relation filter if form was submited
                 $relationFilter = $this->getFiltersOpt( 'relation' );
-                if ( empty($relationFilter) ) {
+                if ( empty( $relationFilter ) ) {
                     $relationFilter = 'OR';
                 }
                 ?>
@@ -431,19 +399,19 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 ?>
                     <div class='m-2'>
                         <?php 
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Choose the relation applied to selected categories or taxonomies terms:', 'delete-old-posts' );
-                echo  "</div>" ;
-                echo  "<label class='block my-2'><input type='radio' name='relation' value='AND'" ;
+                echo "</div>";
+                echo "<label class='block my-2'><input type='radio' name='relation' value='AND'";
                 if ( isset( $relationFilter ) && $relationFilter == 'AND' ) {
-                    echo  "checked" ;
+                    echo "checked";
                 }
-                echo  "/>" . sprintf( esc_html__( "All selected categories or terms (post will need to be in %s selected categories or terms)", "delete-old-posts" ), '<strong>' . esc_html__( 'ALL', 'delete-old-posts' ) . '</strong>' ) . "</label>" ;
-                echo  "<label class='block my-2'><input type='radio' name='relation' value='OR'" ;
+                echo "/>" . sprintf( esc_html__( "All selected categories or terms (post will need to be in %s selected categories or terms)", "delete-old-posts" ), '<strong>' . esc_html__( 'ALL', 'delete-old-posts' ) . '</strong>' ) . "</label>";
+                echo "<label class='block my-2'><input type='radio' name='relation' value='OR'";
                 if ( isset( $relationFilter ) && $relationFilter == 'OR' ) {
-                    echo  "checked" ;
+                    echo "checked";
                 }
-                echo  "/>" . sprintf( esc_html__( "Any selected categories or terms (post will need to be in %s selected categories or terms)", "delete-old-posts" ), '<strong>' . esc_html__( 'ANY', 'delete-old-posts' ) . '</strong>' ) . "</label>" ;
+                echo "/>" . sprintf( esc_html__( "Any selected categories or terms (post will need to be in %s selected categories or terms)", "delete-old-posts" ), '<strong>' . esc_html__( 'ANY', 'delete-old-posts' ) . '</strong>' ) . "</label>";
                 ?>
                     </div>
                 </div>
@@ -461,16 +429,16 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 ?>
                     <div class="m-2">
                         <?php 
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Have some important posts? Enter the post IDs that you want to keep:', 'delete-old-posts' );
-                echo  "</div>" ;
+                echo "</div>";
                 ?>
                         <label class="block my-2 mt-8">
                             <span><?php 
                 esc_html_e( "Post IDs to exclude:", "delete-old-posts" );
                 ?></span>
                             <input class="w-full" type="text" name="postids" value="<?php 
-                echo  sanitize_text_field( $postids ) ;
+                echo sanitize_text_field( $postids );
                 ?>" />
                         </label>
                     </div>
@@ -490,16 +458,16 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 ?>
                     <div class="m-2">
                         <?php 
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Delete only posts that contain the keyword(s):', 'delete-old-posts' );
-                echo  "</div>" ;
+                echo "</div>";
                 ?>
                         <label class="block my-2">
                             <span><?php 
                 esc_html_e( "Look for posts that include the keyword(s):", "delete-old-posts" );
                 ?></span>
                             <input class="w-full" type="text" name="search_keyword" value="<?php 
-                echo  sanitize_text_field( $search_keyword ) ;
+                echo sanitize_text_field( $search_keyword );
                 ?>" />
                         </label>
                         <label class="block my-2">
@@ -507,7 +475,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 esc_html_e( "Exclude from search results any posts that contain the keyword(s):", "delete-old-posts" );
                 ?></span>
                             <input class="w-full" type="text" name="search_keyword_negativ" value="<?php 
-                echo  sanitize_text_field( $search_keyword_negativ ) ;
+                echo sanitize_text_field( $search_keyword_negativ );
                 ?>" />
                         </label>
                     </div>
@@ -527,9 +495,9 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 ?>
                     <div class="m-2">
                         <?php 
-                echo  "<div class='text-base'>" ;
+                echo "<div class='text-base'>";
                 esc_html_e( 'Do you want to delete the images attached to the post (featured image and all files attached to it) when the post is deleted? Note: Attachments will not be deleted if used in another post (use "force delete" for that).', 'delete-old-posts' );
-                echo  "</div>" ;
+                echo "</div>";
                 ?>
                         <label class="block my-2">
                             <span class="font-bold">
@@ -539,11 +507,11 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                             </span>
                             <input class="w-full" type="checkbox" name="attached_img" value="1" <?php 
                 if ( !$dop_fs->can_use_premium_code() ) {
-                    echo  "disabled" ;
+                    echo "disabled";
                 }
                 ?> <?php 
                 if ( $attached_img == 1 ) {
-                    echo  "checked" ;
+                    echo "checked";
                 }
                 ?> />
                         </label>
@@ -562,27 +530,25 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                                 value="1" 
                                 <?php 
                 if ( !$dop_fs->can_use_premium_code() ) {
-                    echo  "disabled" ;
+                    echo "disabled";
                 }
                 ?> 
                                 <?php 
                 if ( $force_delete_attached_img == 1 ) {
-                    echo  "checked" ;
+                    echo "checked";
                 }
                 ?> 
                             />
                         </label>
                         <?php 
-                
                 if ( !$dop_fs->can_use_premium_code() ) {
-                    echo  '
-                            <section class="text-red-600">' . esc_html__( 'This option is available in the Professional version.', 'delete-old-posts' ) ;
-                    echo  '
-                                <a href="' . $dop_fs->get_upgrade_url() . '">' . '<u>' . esc_html__( 'Upgrade and activate it.', 'delete-old-posts' ) . '</u>' . '</a>' ;
-                    echo  '
-                            </section>' ;
+                    echo '
+                            <section class="text-red-600">' . esc_html__( 'This option is available in the Professional version.', 'delete-old-posts' );
+                    echo '
+                                <a href="' . $dop_fs->get_upgrade_url() . '">' . '<u>' . esc_html__( 'Upgrade and activate it.', 'delete-old-posts' ) . '</u>' . '</a>';
+                    echo '
+                            </section>';
                 }
-                
                 ?>
                     </div>
                 </div>
@@ -590,13 +556,12 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 break;
         }
     }
-    
+
     /**
      * try the filter and see the results
      */
-    function tryFilter()
-    {
-        global  $dop_fs ;
+    function tryFilter() {
+        global $dop_fs;
         // get the posts to delete
         $nrOfPostsToGet = $this->getNumberOfPosts();
         $altPostsArray = $this->getAltestPostsObj( $nrOfPostsToGet );
@@ -604,7 +569,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         <div class="p-5 bg-amber-50">
             <div class="text-base mb-2">
                 <?php 
-        ( !empty($altPostsArray) ? esc_html_e( 'The following ', 'delete-old-posts' ) : esc_html_e( 'No ', 'delete-old-posts' ) );
+        ( !empty( $altPostsArray ) ? esc_html_e( 'The following ', 'delete-old-posts' ) : esc_html_e( 'No ', 'delete-old-posts' ) );
         esc_html_e( "posts will be automatically deleted when the next scheduled cron job runs.", "delete-old-posts" );
         // check if strat deleteing the post option is on off, then show a message to set it on on
         $toggledelete = false;
@@ -627,21 +592,20 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         $attached_img_opt = $this->getFiltersOpt( 'attached_img' );
         foreach ( $altPostsArray as $altPostDataObj ) {
             if ( is_object( $altPostDataObj ) ) {
-                echo  'Post ' . 'ID <a href="' . get_permalink( $altPostDataObj->ID ) . '" target="_blank">' . $altPostDataObj->ID . '</a> - ' . $altPostDataObj->post_title . ' (' . $altPostDataObj->post_status . ': ' . date( "d M Y H:i", strtotime( $altPostDataObj->post_date ) ) . ')<br />' ;
+                echo 'Post ' . 'ID <a href="' . get_permalink( $altPostDataObj->ID ) . '" target="_blank">' . $altPostDataObj->ID . '</a> - ' . $altPostDataObj->post_title . ' (' . $altPostDataObj->post_status . ': ' . date( "d M Y H:i", strtotime( $altPostDataObj->post_date ) ) . ')<br />';
             }
         }
         ?>
         </div>
         <?php 
     }
-    
+
     /**
      * count how many elemnts before a target is reached in an array
      * @param $haystack - array to search
      * @param $target - value to search
      */
-    function countArrayUntilTarget( $haystack, $target )
-    {
+    function countArrayUntilTarget( $haystack, $target ) {
         $total = 0;
         // check if target exists in array
         if ( !array_search( $target, $haystack ) ) {
@@ -656,7 +620,7 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
         }
         return $total;
     }
-    
+
     /**
      * Generate a checkbox in form
      *
@@ -664,14 +628,13 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
      * @param [string] $label
      * @return void
      */
-    private function delopt_generate_check_box( $value, $label )
-    {
+    private function delopt_generate_check_box( $value, $label ) {
         $checked = '';
         // get saved cpt if form was submited
         $cpt_type = $this->getFiltersOpt( 'cpt_type' );
         switch ( $value ) {
             case 'publish':
-                if ( empty($cpt_type) || isset( $cpt_type ) && is_array( $cpt_type ) && array_search( 'publish', $cpt_type ) !== false ) {
+                if ( empty( $cpt_type ) || isset( $cpt_type ) && is_array( $cpt_type ) && array_search( 'publish', $cpt_type ) !== false ) {
                     $checked = "checked";
                 }
                 break;
@@ -681,9 +644,28 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts
                 }
                 break;
         }
-        echo  "\n        <label class='block my-2'>\n            <input type='checkbox' name='cpt_type[]' value='" . $value . "'" ;
-        echo  $checked ;
-        echo  "/>\n            <span class='ml-1 decoration-2'>\n                " . esc_html( $label, 'delete-old-posts' ) . "\n            </span>\n        </label>" ;
+        echo "\n        <label class='block my-2'>\n            <input type='checkbox' name='cpt_type[]' value='" . $value . "'";
+        echo $checked;
+        echo "/>\n            <span class='ml-1 decoration-2'>\n                " . esc_html( $label, 'delete-old-posts' ) . "\n            </span>\n        </label>";
+    }
+
+    /*
+     * Find parent key of array
+     *
+     * @param [type] $array
+     * @param [type] $needle
+     * @param [type] $parent
+     * @return void
+     */
+    private function delop_find_parent( $array, $needle, $parent = null ) {
+        foreach ( $array as $key => $value ) {
+            $ind = array_search( $needle, $value );
+            if ( $ind !== false ) {
+                return $key;
+                break;
+            }
+        }
+        return false;
     }
 
 }
