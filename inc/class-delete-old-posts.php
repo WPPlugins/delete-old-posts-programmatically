@@ -775,6 +775,7 @@ class Delete_Old_Posts {
     function getAltestPostObj( $nrOfPostsToGet = 1 ) {
         $post_list = array();
         // set sql query vars
+        $postTags = $this->formatSQLParam( 'postTags' );
         $postTypes = $this->formatSQLParam( 'postType' );
         $postCat = $this->formatSQLParam( 'postCategory' );
         $postAuthor = $this->formatSQLParam( 'postAuthor' );
@@ -791,6 +792,15 @@ class Delete_Old_Posts {
                     'taxonomy' => 'category',
                     'field'    => 'term_id',
                     'terms'    => $cat,
+                );
+            }
+        }
+        if ( is_array( $postTags ) ) {
+            foreach ( $postTags as $tag ) {
+                $tax_query[] = array(
+                    'taxonomy' => 'post_tag',
+                    'field'    => 'term_id',
+                    'terms'    => $tag,
                 );
             }
         }
@@ -1068,8 +1078,8 @@ class Delete_Old_Posts {
                         }
                         $postTax['relation'] = $relation;
                         // use relation when are more terms (AND | OR)
+                        $get_obj_taxonomies = get_object_taxonomies( $cpt );
                         foreach ( $delop_filters['tax_input'] as $key => $tax_input ) {
-                            $get_obj_taxonomies = get_object_taxonomies( $cpt );
                             if ( is_array( $tax_input ) && in_array( $key, $get_obj_taxonomies ) ) {
                                 if ( is_array( $tax_input ) ) {
                                     foreach ( $tax_input as $term ) {
@@ -1110,6 +1120,12 @@ class Delete_Old_Posts {
                     }
                 }
                 return $search_keywords;
+            case 'postTags':
+                $postTags = 0;
+                if ( is_array( $delop_filters ) && isset( $delop_filters['tax_input']['post_tag'] ) && is_array( $delop_filters['tax_input']['post_tag'] ) ) {
+                    $postTags = filter_var_array( $delop_filters['tax_input']['post_tag'] );
+                }
+                return $postTags;
         }
         return '';
     }

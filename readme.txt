@@ -32,7 +32,8 @@ You can also delete any custom posts, such as WooCommerce products, with ease.
 * Choose a fixed date as a starting point from which to delete posts.
 * Exclude posts that you don't want to delete.
 * Look for posts that contain a specific phrase.
-* Delete only the posts from one or more categories.
+* Delete posts by categories.
+* Delete posts by tags.
 * Delete only the custom post types from one or multiple taxonomies.
 * Select the relationship that will be applied to taxonomies terms.
 * Redirect deleted posts with a status of "301 Moved Permanently" to similar posts on your website.
@@ -95,6 +96,9 @@ The plugin will help you delete the posts automatically.
 
 
 == Changelog ==
+
+= 3.9.0 =
+* Added: Filter to delete posts by tags.
 
 = 3.8.0 =
 * Updated SDK to the latest version.

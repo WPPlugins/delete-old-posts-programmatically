@@ -273,7 +273,8 @@ class Delete_Old_Posts_Filters extends Delete_Old_Posts {
                 }
                 // Convert multidimensional array into single array
                 $cptFlatTaxonomies = array_reduce( $cptTaxonomies, 'array_merge', array() );
-                $removeFromFlatTaxonomies = array('post_format', 'post_tag');
+                $removeFromFlatTaxonomies = array('post_format');
+                // , 'post_tag'
                 foreach ( $removeFromFlatTaxonomies as $removeFromFlatTaxonomiesVal ) {
                     if ( array_search( $removeFromFlatTaxonomiesVal, $cptFlatTaxonomies ) !== false ) {
                         $post_format_key = array_search( $removeFromFlatTaxonomiesVal, $cptFlatTaxonomies );
