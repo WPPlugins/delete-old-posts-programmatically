@@ -4,7 +4,7 @@ Tags: delete posts automatically, bulk delete posts, bulk posts delete, delete p
 Requires at least: 5.7
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 3.10.1
+Stable tag: 3.10.2
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -99,7 +99,7 @@ You should use the built-in 'filters' to fine tune which posts should be deleted
 
 == Changelog ==
 
-= 3.10.1 =
+= 3.10.2 =
 * Added: The ability to search for and select items from a list in the filters.
 * Updated: SDK to the latest version.
 

@@ -99,7 +99,7 @@ You should use the built-in 'filters' to fine tune which posts should be deleted
 
 == Changelog ==
 
-= 3.10.1 =
+= 3.10.2 =
 * Added: The ability to search for and select items from a list in the filters.
 * Updated: SDK to the latest version.
 
