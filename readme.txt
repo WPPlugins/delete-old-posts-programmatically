@@ -1,29 +1,29 @@
-=== Delete Posts automatically ===
+=== Auto Post Cleaner ===
 Contributors: wpmagics, freemius
-Tags: delete posts, auto delete, cleanup, old posts, schedule
-Requires at least: 5.7
-Tested up to: 6.8
-Requires PHP: 7.0
-Stable tag: 3.11.4
+Tags: bulk delete, auto delete, cleanup, posts, post manager
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 3.16.1
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-The Delete Posts Automatically plugin keeps your website clean by programmatically deleting posts using a wide range of powerful filters.
+Keep your website clean by automatically deleting posts using a wide range of powerful filters.
 
 == Description ==
 
 Automatically delete old or outdated WordPress posts safely — keep your site clean, fast, and relevant.
-Delete Old Posts plugin lets you automatically remove outdated content from your WordPress site with ease. 
+This plugin lets you automatically remove outdated content from your WordPress site with ease. 
 Schedule deletions, filter by category, tag, post type, or status, and optionally redirect deleted posts to relevant pages to preserve SEO. 
 Perfect for bloggers, news sites, e-commerce stores, and anyone who wants a clean, optimized site without manual cleanup.
 
 == Features ==
 
 - 🕒 **Automatic Deletion** – Schedule post deletions automatically — no manual work needed.  
-- 🗂️ **Flexible Filtering** – Choose which posts to delete based on date, category, tag, post type, authors, or status.  
+- 🗂️ **Flexible Filtering** – Choose which posts to delete based on date, category, tag, post type, authors, or status.
 - 🚫 **Exclude Important Posts** – Protect specific posts from deletion.  
 - 🔁 **SEO-Friendly Redirects** – Automatically redirect deleted posts to their closest match or a custom URL (optional).  
-- 💾 **Safe & Controlled** – Logs every deletion for easy review, so you always know what happened (coming soon).  
+- 💾 **Safe & Controlled** – Logs last deletion for easy review, so you always know what happened.
 - 🧰 **Supports Custom Post Types** – Works with any posts type.
 - 🔄 **“Set It and Forget It” Automation** – Once configured, it keeps your site clean automatically.  
 - 💡 **Lightweight & Fast** – No bloat, minimal database load, and compatible with all major themes and plugins.  
@@ -49,13 +49,13 @@ This plugin helps you automatically remove outdated posts, drafts, or custom con
 
 1. Upload the plugin files to the `/wp-content/plugins/delete-old-posts-programmatically` directory, or install the plugin through the WordPress plugins screen directly.  
 2. Activate the plugin through the 'Plugins' screen in WordPress.  
-3. Go to **Delete Old Posts** to configure schedules, filters, and optional redirects.  
+3. Go to **Auto Post Cleaner** to configure schedules, filters, and optional redirects.  
 4. Save changes. The plugin will run automatically according to your schedule.
 
 == Frequently Asked Questions ==
 
 = Will this plugin delete posts permanently? =
-Yes. Deleted posts are permanently removed from your database. We recommend creating a backup before first use.
+No, not in the free version. Deleted posts are moved to the trash, so you can restore them from there until WordPress empties the trash (after 30 days by default). The Pro version adds an option to delete posts permanently, skipping the trash. We recommend creating a backup before first use.
 
 = Can I exclude certain posts? =
 Absolutely. You can set filters to protect specific post, or individual posts from deletion.
@@ -83,10 +83,60 @@ Install and activate the free version. Then upgrade from the plugin menu.
 * Hindi
 * Bengali
 
-If you want, you can help [translate](https://translate.wordpress.org/projects/wp-plugins/delete-old-posts-programmatically/) the "Delete old posts automatically" plugin into another language. Many thanks!
+If you want, you can help [translate](https://translate.wordpress.org/projects/wp-plugins/delete-old-posts-programmatically/) the "Auto Post Cleaner" plugin into another language. Many thanks!
 Please note that there are no guarantees that translations from the original English are accurate.
 
 == Changelog ==
+
+= 3.16.1 =
+* Fix: Remove the leftover affiliate program notice.
+
+= 3.16.0 =
+* Removed: Freemius affiliate program (the "Affiliation" menu and notices no longer appear).
+
+= 3.15.2 =
+* Fix: "Translation loading triggered too early" notice in the debug log after updating or activating the plugin.
+* Fix: PHP warning on the Redirects page.
+
+= 3.15.1 =
+* Fix: The plugin icon is shown again on the Freemius screens (opt-in, updates) instead of a placeholder.
+* Fix: JavaScript error on the plugin's admin pages.
+
+= 3.15.0 =
+* Fix: Fatal error in 'Redirects' when the plugin is set up for the first time.
+* Fix: Text Domain in translations.
+* Fix: Check the user's permissions for redirects.
+* Fix: Manually edited redirects now take priority over global URL sets.
+* Fix: The number of posts deleted per run now respects the selected limit across all post types.
+* Security fix: Escaped post titles and redirect URLs on the admin screens.
+* Security fix: Filter settings are now sanitized before saving.
+* Improved: Faster similar-post lookup for redirects, with caching (lower memory and server load).
+* Improved: Safer database query when re-attaching featured images.
+* Changed: The background deletion now runs every minute instead of every 15 seconds.
+* Improved: updated SDK integration.
+* The 'Upgrade' links have been replaced with 'Checkout'.
+* The languages files have been updated.
+
+= 3.14.0 =
+* Security fix: Added nonce verification to bulk actions on the redirects table to prevent CSRF.
+* Feature: Add support for deleting attachments when the FIFU plugin is used.
+* Fix: Redirects table not displaying properly.
+* Update: SDK has been updated to the latest version.
+* Update: Marked as compatible with WordPress 7.1
+* Required PHP version increased up to 7.4
+
+= 3.13.1 =
+* Added: option to redirect all deleted posts to one URL.
+* Updated: SDK to the latest version.
+
+= 3.12.2 =
+* Tested with version 6.9
+
+= 3.12.1 =
+* Updated: WP tags.
+
+= 3.12.0 =
+* Updated: SDK to the latest version.
 
 = 3.11.0 =
 * Updated: SDK to the latest version.
